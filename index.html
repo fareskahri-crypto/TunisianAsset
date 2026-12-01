@@ -1218,7 +1218,13 @@ setInterval(()=>{cloud.mY=mx*.10;cloud.mX=my*.05;},40);
       baked=parseDepths(buf);workerReady=true;setStatus('ph_status');tryView(pending);
     }).catch(()=>initWorker());
   }
-  photoStart=initPhoto;
+  /* hero: procedural ink chair only, no image files are loaded for the cover */
+  photoStart=function(){
+    const S=buildChair(PAL.velvet,PAL.woodDark,62000);
+    cloud.upload(S);cloud.progress=0;cloud.tProgress=1;cloud.intro=1;
+    const st=$('#ph-status');if(st){st.textContent=T().ph_ready;st.classList.add('rdy');}
+    $('#pts-hero').textContent=fmtInt(S.n);
+  };
 
   /* morphing stays available through window.__heroView — the hero stage
      itself is a static poster (no click-to-next) */
