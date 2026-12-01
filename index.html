@@ -1221,7 +1221,7 @@ setInterval(()=>{cloud.mY=mx*.10;cloud.mX=my*.05;},40);
   /* hero: procedural ink chair only, no image files are loaded for the cover */
   photoStart=function(){
     const S=buildChair(PAL.velvet,PAL.woodDark,62000);
-    cloud.center=[0,.44,0];cloud.dist=2.7;cloud.tDist=2.7;
+    cloud.center=[0,.44,0];cloud.shift=.55;cloud.dist=2.3;cloud.tDist=2.3;
     cloud.upload(S);cloud.progress=0;cloud.tProgress=1;cloud.intro=1;
     const st=$('#ph-status');if(st){st.textContent=T().ph_ready;st.classList.add('rdy');}
     $('#pts-hero').textContent=fmtInt(S.n);
