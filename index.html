@@ -12,7 +12,7 @@
    TUNISIAN ASSET — v4 "swiss" edition
    International Typographic Style: warm ivory paper, massive black
    numerals, hairlines, one International Orange. The hero chair is an
-   ink-on-paper point relief computed locally from 0.png..4.png.
+   ink-on-paper point relief drawn procedurally in code (no image files).
    Zero external requests: system Helvetica stack, all assets local.
 ============================================================ */
 :root{
@@ -367,7 +367,7 @@ canvas.dead::after{content:"WEBGL INDISPONIBLE";position:absolute;inset:0;displa
     <div class="hero-ctas">
       <a class="btn solid" href="#interactive-3d" data-magnet data-i18n-html="hero_btn_primary">Explorer le Studio 3D <i>↗</i></a>
       <a class="btn" href="#showcase" data-magnet data-i18n="hero_btn_secondary">Voir Portfolio</a>
-      <a class="btn" href="mes/page2.html" data-magnet>Asset</a>
+      <a class="btn" href="https://tunisianasset.com/page2/" data-magnet>Asset</a>
     </div>
   </div>
   <div class="scroll-cue"><span data-i18n="scroll_cue">DÉFILER</span><div class="line"></div></div>
@@ -1221,6 +1221,7 @@ setInterval(()=>{cloud.mY=mx*.10;cloud.mX=my*.05;},40);
   /* hero: procedural ink chair only, no image files are loaded for the cover */
   photoStart=function(){
     const S=buildChair(PAL.velvet,PAL.woodDark,62000);
+    cloud.center=[0,.44,0];cloud.dist=2.7;cloud.tDist=2.7;
     cloud.upload(S);cloud.progress=0;cloud.tProgress=1;cloud.intro=1;
     const st=$('#ph-status');if(st){st.textContent=T().ph_ready;st.classList.add('rdy');}
     $('#pts-hero').textContent=fmtInt(S.n);
