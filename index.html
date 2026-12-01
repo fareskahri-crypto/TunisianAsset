@@ -99,6 +99,10 @@ header.scrolled{background:rgba(247,242,234,.9);backdrop-filter:blur(10px);borde
 .btn.solid:hover{color:#fff;border-color:var(--orange)}
 .btn i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
 .btn:hover i{transform:translate(3px,-3px)}
+.btn.big{font-size:17px;letter-spacing:.2em;padding:30px 56px;gap:16px;min-width:300px;justify-content:center;background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.big::before{background:var(--ink)}
+.btn.big:hover{color:#fff;border-color:var(--ink)}
+.btn.big i{font-size:20px}
 .burger{display:none;width:42px;height:42px;border:1px solid var(--ink);place-items:center;flex-direction:column;gap:5px}
 .burger b{width:16px;height:1px;background:var(--ink);transition:.35s var(--ease)}
 body.menu-open .burger b:first-child{transform:translateY(3px) rotate(45deg)}
@@ -367,7 +371,8 @@ canvas.dead::after{content:"WEBGL INDISPONIBLE";position:absolute;inset:0;displa
     <div class="hero-ctas">
       <a class="btn solid" href="#interactive-3d" data-magnet data-i18n-html="hero_btn_primary">Explorer le Studio 3D <i>↗</i></a>
       <a class="btn" href="#showcase" data-magnet data-i18n="hero_btn_secondary">Voir Portfolio</a>
-      <a class="btn" href="https://tunisianasset.com/page2/" data-magnet>Asset</a>
+      <a class="btn big" href="https://tunisianasset.com/texture/" data-magnet>Texture <i>↗</i></a>
+      <a class="btn big" href="https://tunisianasset.com/models/" data-magnet>Models <i>↗</i></a>
     </div>
   </div>
   <div class="scroll-cue"><span data-i18n="scroll_cue">DÉFILER</span><div class="line"></div></div>
