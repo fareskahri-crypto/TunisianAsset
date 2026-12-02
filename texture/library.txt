@@ -1,0 +1,37 @@
+# ============================================================
+#  TUNISIAN ASSET — TEXTURE LIBRARY
+#  Edit this file to add, change or remove categories.
+#  The website reads it automatically (no code changes needed).
+# ============================================================
+#
+#  1) Put your Google API key on the line below.
+#
+#  2) Add one Google Drive folder per line, in this format:
+#
+#       URL  |  Category name  |  Version number
+#
+#     - URL            : the Google Drive folder link (must be shared "Anyone with the link")
+#     - Category name  : the name shown on the website (e.g. Velours, Chêne)
+#     - Version number : a number. A category can have several folders.
+#                        The BIGGER number is the NEWER one.
+#                        The website shows only the newest version of each category.
+#
+#  3) Lines that start with # are comments and are ignored.
+#  4) Blank lines are ignored.
+#
+# ============================================================
+
+apikey = YOUR_GOOGLE_API_KEY
+
+# Demo sphere: its base colour is this Drive file (must be shared "Anyone with the link").
+demo = https://drive.google.com/file/d/1DqZd2rE461we_9riOdiWX6F4kYZmirHf/view?usp=drive_link
+
+# ---- Velours ----
+# https://drive.google.com/drive/folders/REPLACE_VELOURS_V1 | Velours | 1
+# https://drive.google.com/drive/folders/REPLACE_VELOURS_V2 | Velours | 2
+
+# ---- Chêne ----
+# https://drive.google.com/drive/folders/REPLACE_CHENE | Chêne | 1
+
+# ---- Métal ----
+# https://drive.google.com/drive/folders/REPLACE_METAL | Métal | 3
