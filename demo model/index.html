@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Modèles 3D — Tunisian Asset</title>
+<meta name="description" content="Visionneuse de modèles 3D Tunisian Asset — modèles multi-formats (GLB, FBX, OBJ, SketchUp, 3ds Max, USDZ, DXF, DWG), inspection polygonale, vue CAO du dessin technique, ray tracing et téléchargement guidé.">
+<meta name="theme-color" content="#E5E5E5">
+<script>
+/* Mode sombre — appliqué avant le premier rendu (aucun clignotement).
+   Réglage mémorisé dans localStorage (« ta-theme »), clair par défaut. */
+(function () {
+  try {
+    if (localStorage.getItem('ta-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      var mt = document.querySelector('meta[name="theme-color"]');
+      if (mt) mt.setAttribute('content', '#101014');
+    }
+  } catch (e) { /* stockage refusé */ }
+})();
+</script>
+<link rel="icon" id="faviconLink" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2242%22%20height%3D%2242%22%3E%3Crect%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%223%22%20fill%3D%22%231c1a17%22/%3E%3Ctext%20x%3D%2221%22%20y%3D%2227%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f4efe6%22%3ETA%3C/text%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2235%22%20r%3D%223.4%22%20fill%3D%22%23E64D01%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.js",
+    "three/addons/": "./js/vendor/",
+    "three/examples/jsm/": "./js/vendor/",
+    "three-mesh-bvh": "./js/vendor/three-mesh-bvh.module.js",
+    "three-gpu-pathtracer": "./js/vendor/pathtracer.module.js"
+  }
+}
+</script>
+</head>
+<body class="locked" data-mode="shaded" data-view="detail">
+
+<noscript>Cette page a besoin de JavaScript pour lire la base de modèles et afficher les aperçus 3D.</noscript>
+
+<!-- grain, curseur -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cur-dot" id="curDot" aria-hidden="true"></div>
+<div class="cur-ring" id="curRing" aria-hidden="true"><span id="curLabel">DRAG</span></div>
+
+<!-- preloader -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="curtain t"></div><div class="curtain b"></div>
+  <div class="l-in">
+    <div class="l-top"><span>Tunisian Asset® — Modèles 3D</span><span>N 36.8065° — E 10.1815°</span></div>
+    <div class="l-num"><span id="lnum">00</span><i>%</i></div>
+    <div class="l-bar"><b id="lbar"></b></div>
+    <div class="l-status" id="lstatus">…</div>
+  </div>
+</div>
+
+<!-- cadre fixe : légendes dans les marges -->
+<div class="frame" aria-hidden="true">
+  <span class="fr tl">Tunisian Asset® — <span data-i18n="fr_lib">Modèles 3D</span></span>
+  <span class="fr tr">N 36.8065° — E 10.1815°</span>
+  <span class="fr bl"><span class="pnum"><i id="plateNo">01</i></span> / <span id="plateTotal">02</span> — <span class="vname"><i id="viewName">Détail</i></span></span>
+  <span class="fr br" data-i18n="fr_keys">← → modèles · / recherche · Y + zoom · R ray tracing</span>
+</div>
+
+<main id="main">
+
+  <!-- ══════════ LE PANNEAU (un seul) ══════════ -->
+  <section class="plate p1" id="detail" aria-label="Modèle">
+    <div class="card" id="dcard">
+
+      <!-- vue détail : scène / séparateur / panneau -->
+      <div class="view view-detail" id="viewDetail">
+        <div class="panel-l" id="panelL">
+          <div class="sshadow" id="sshadow" aria-hidden="true"></div>
+          <canvas id="cv-hero"></canvas>
+          <div class="fallback" id="heroFallback" aria-hidden="true"></div>
+          <div class="hero-hit" id="heroHit" aria-hidden="true"></div>
+          <canvas class="rt-canvas" id="rtCanvas" hidden aria-hidden="true"></canvas>
+          <canvas class="rt-canvas" id="rtGL" hidden aria-hidden="true"></canvas>
+          <div class="hud rt-hud" id="rtHud" hidden><span id="rtTxt"></span><span class="rt-eng" role="group" aria-label="Moteur de rendu"><button type="button" data-eng="gpu" aria-pressed="true">GPU</button><button type="button" data-eng="cpu" aria-pressed="false">CPU</button></span></div>
+          <div class="rt-samp" id="rtSamp">
+            <span class="rt-samp-lab" data-i18n="rt_samp">Échantillons</span>
+            <input type="range" id="rtSampRange" min="1" max="512" value="64" aria-label="Échantillons">
+            <input type="number" id="rtSampNum" min="1" max="512" value="64" aria-label="Nombre d’échantillons">
+          </div>
+
+          <!-- mode « CAO » : le dessin technique (DXF) plein cadre -->
+          <div class="maps-view" id="dxfView" aria-hidden="true">
+            <div class="mv-head"><span class="mv-k">( <b data-i18n="m_cad">CAO</b> ) — <i id="mvName">—</i></span><span class="mv-res" id="mvRes">DXF</span></div>
+            <div class="dxf-wrap">
+              <canvas id="cvDxf"></canvas>
+              <p class="dxf-hint" data-i18n="dxf_hint">Glisser : déplacer · Molette : zoom · Double-clic : ajuster</p>
+              <div class="dxf-side">
+                <div class="dxf-layers">
+                  <span class="mv-k" data-i18n="dxf_layers">Calques</span>
+                  <div id="dxfLayerList"></div>
+                </div>
+                <button class="dxf-fit" id="dxfFit" type="button" data-i18n="dxf_fit">Ajuster</button>
+                <div class="dxf-coords" id="dxfCoords">X 0 · Y 0 mm</div>
+              </div>
+            </div>
+            <p class="mv-note" data-i18n="dxf_note">Dessin technique 2D — DXF rendu dans le navigateur ; le DWG propriétaire reste au téléchargement.</p>
+          </div>
+
+          <span class="brand" data-cursor="HOME">
+            <img id="logoImg" alt="Tunisian Asset" width="42" height="42" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2242%22%20height%3D%2242%22%3E%3Crect%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%223%22%20fill%3D%22%231c1a17%22/%3E%3Ctext%20x%3D%2221%22%20y%3D%2227%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f4efe6%22%3ETA%3C/text%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2235%22%20r%3D%223.4%22%20fill%3D%22%23E64D01%22/%3E%3C/svg%3E">
+            <span>Tunisian&nbsp;Asset<small data-i18n="brand_sub">MODÈLES 3D — TUNIS</small></span>
+          </span>
+          <div class="tools">
+            <button class="zbtn z3d" id="zout" aria-label="Zoom arrière" data-cursor="ZOOM">−</button>
+            <button class="zbtn z3d" id="zin" aria-label="Zoom avant" data-cursor="ZOOM">+</button>
+            <button class="zbtn" id="themeBtn" aria-label="Mode sombre" aria-pressed="false" data-cursor="THEME" data-i18n-t="theme" title="Mode sombre / Thème">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <g class="g-moon"><path d="M16.5 12.4A7.2 7.2 0 0 1 7.6 3.5 7.2 7.2 0 1 0 16.5 12.4z"/></g>
+                <g class="g-sun"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.6v2.4M10 16v2.4M1.6 10H4M16 10h2.4M4.1 4.1l1.7 1.7M14.2 14.2l1.7 1.7M15.9 4.1l-1.7 1.7M5.8 14.2l-1.7 1.7"/></g>
+              </svg>
+            </button>
+            <button class="zbtn" id="rtBtn" aria-label="Ray tracing" aria-pressed="false" data-cursor="RAY" data-i18n-t="rt_t" title="Ray tracing — rendu physique des matériaux">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="11.2" cy="11.4" r="4.6"/><path d="M2.6 2.6l4.9 4.9M15.4 15.6l2 2M9 9.1a3 3 0 0 1 2.6-1.8"/></svg>
+            </button>
+          </div>
+
+          <!-- modèle précédent / suivant -->
+          <nav class="navrow" id="nav" aria-label="Modèles de la bibliothèque">
+            <button class="nav prev" id="sPrev" data-cursor="PREV" aria-label="Modèle précédent">
+              <svg class="arr" viewBox="0 0 36 10" aria-hidden="true"><path d="M35 5H1M8 1 1 5l7 4"/></svg><span class="lbl">—</span>
+            </button>
+            <span class="nav-pos" id="navPos" aria-hidden="true"><span class="flip"><i id="navCur">01</i></span> / <span id="navTot">02</span></span>
+            <button class="nav next" id="sNext" data-cursor="NEXT" aria-label="Modèle suivant">
+              <span class="lbl">—</span><svg class="arr" viewBox="0 0 36 10" aria-hidden="true"><path d="M1 5h34M28 1l7 4-7 4"/></svg>
+            </button>
+          </nav>
+
+          <!-- statistiques du rendu -->
+          <div class="hud" id="heroHud">
+            <span id="hFps">— FPS</span><span class="h-sep">·</span>
+            <span id="hTris">— TRIS</span><span class="h-sep">·</span>
+            <span id="hDraws">— DRAWS</span>
+          </div>
+        </div>
+
+        <div class="divider">
+          <button class="back" id="backBtn" data-cursor="OPEN" aria-label="Ouvrir la liste" aria-expanded="false"><svg class="list-ico" viewBox="0 0 40 40" aria-hidden="true" draggable="false"><rect x="4" y="4" width="14" height="14" rx="1.5"/><rect x="22" y="4" width="14" height="14" rx="1.5"/><rect x="4" y="22" width="14" height="14" rx="1.5"/><rect x="22" y="22" width="14" height="14" rx="1.5"/></svg></button>
+          <nav class="vmodes" aria-label="Mode de prévisualisation">
+            <span class="vind" id="vind" aria-hidden="true"></span>
+            <button class="vword on" data-mode="shaded" data-cursor="VIEW" data-i18n="m_shaded">Ombré</button>
+            <button class="vword" data-mode="polygon" data-cursor="VIEW" data-i18n="m_polygon">Polygone</button>
+            <button class="vword" data-mode="cad" data-cursor="VIEW" data-i18n="m_cad">CAO</button>
+          </nav>
+          <div class="poly-sub" id="polySub" role="group" aria-label="Densité des polygones">
+            <button type="button" class="on" data-sub="wire" data-i18n="ps_wire">Fil</button>
+            <button type="button" data-sub="solid" data-i18n="ps_solid">Solide</button>
+            <button type="button" data-sub="points" data-i18n="ps_points">Points</button>
+          </div>
+        </div>
+
+        <div class="panel-r">
+          <div class="r-top">
+            <span class="r-kicker"><i class="dot"></i><span id="rkText"></span><i class="caret" id="rkCaret"></i></span>
+            <button class="r-burger" id="burger" aria-label="Menu" aria-expanded="false"><b></b><b></b></button>
+          </div>
+
+          <!-- recherche dans la base -->
+          <div class="search" id="search" role="search">
+            <svg class="loupe" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="M9.3 9.3 13 13"/></svg>
+            <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher un modèle" data-i18n-ph="search_ph" aria-label="Rechercher un modèle dans la bibliothèque">
+            <kbd aria-hidden="true">/</kbd>
+            <ol class="results" id="results" hidden></ol>
+          </div>
+
+          <div class="r-head">
+            <h1 class="r-title" id="rTitle">
+              <span class="l"><span class="li" style="--i:0" id="tL1">—</span></span>
+              <span class="l ol"><span class="li" style="--i:1" id="tL2">—</span></span>
+            </h1>
+            <p class="r-desc" id="tDesc">—</p>
+          </div>
+          <div class="res-sel" id="resSel" role="group" aria-label="Formats de sortie">
+            <span class="rs-lab" data-i18n="f_formats">Formats</span>
+            <div class="rs-btns" id="fmtBtns"></div>
+            <span class="rs-note" id="rsNote" data-i18n="rs_note_fmt">Cochez au moins un format — puis téléchargez</span>
+          </div>
+          <dl class="r-grid" id="rGrid">
+            <div class="f" data-key="tris" style="--d:0s"><dt data-i18n="f_tris">Triangles</dt><dd><span class="roll"><span class="val">—</span></span><span class="meta" id="mDensity" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></dd></div>
+            <div class="f" data-key="mesh" style="--d:.06s"><dt data-i18n="f_mesh">Maillage</dt><dd><span class="roll"><span class="val">—</span></span></dd></div>
+            <div class="f" data-key="verts" style="--d:.12s"><dt data-i18n="f_verts">Sommets</dt><dd><span class="roll"><span class="val">—</span></span></dd></div>
+            <div class="f" data-key="tex" style="--d:.18s"><dt data-i18n="f_tex">Textures</dt><dd><span class="roll"><span class="val">—</span></span></dd></div>
+            <div class="f" data-key="dims" style="--d:.24s"><dt data-i18n="f_dims">Taille L×P×H</dt><dd><span class="roll"><span class="val">—</span></span></dd></div>
+            <div class="f" data-key="weight" style="--d:.3s"><dt data-i18n="f_weight">Poids total</dt><dd><span class="roll"><span class="val">—</span></span></dd></div>
+          </dl>
+
+          <div class="r-buy">
+            <div class="price"><span class="lab" data-i18n="f_made">Fabricant</span><span class="val"><a id="tProv" href="#" target="_blank" rel="noreferrer noopener" data-cursor="OPEN">—</a></span></div>
+            <div class="buy-btns">
+              <a class="btn dl" id="dlBtn" data-cursor="DOWN" aria-disabled="true"><i>↓</i><span data-i18n="download">Télécharger</span><small id="dlSize"></small></a>
+              <a class="pill" id="provBtn" href="#" data-magnet data-cursor="OPEN" target="_blank" rel="noreferrer noopener"><span data-i18n="provider_open">Voir la source</span></a>
+              <button class="pill mb" id="mbSaveBtn" data-magnet data-cursor="BOARD" data-i18n="mb_save">Moodboard +</button>
+              <button class="mb-link" id="mbOpenBtn" data-cursor="BOARD"><span data-i18n="mb_open">Moodboards</span> <i>→</i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- vue index : la bibliothèque de modèles -->
+      <div class="view view-index" id="idx" aria-hidden="true">
+        <button class="idx-close x" id="idxClose" data-cursor="CLOSE" aria-label="Fermer la liste">✕</button>
+        <div class="idx-in">
+          <div class="idx-head">
+            <div>
+              <div class="kicker rv"><i></i>( <span data-i18n="p3_kicker">Liste</span> ) — <b>data/models.json</b></div>
+              <h2 class="p-title split" data-split><span class="l"><span class="li" style="--i:0" data-i18n="p3_t1">Tous les</span></span><span class="l"><span class="li ol" style="--i:1" data-i18n="p3_t2">modèles</span></span></h2>
+              <p class="lead rv" style="--d:.1s" data-i18n="p3_lead">Chaque modèle est présenté par son rendu 3D réel.</p>
+            </div>
+            <div>
+              <p class="src rv" id="srcLine" style="--d:.15s">SOURCE — data/models.json → …</p>
+              <div class="stats rv" id="stats" style="--d:.2s">
+                <div class="stat"><b data-count="0" id="stModels">0</b><span data-i18n="st_mod">Modèles multi-formats</span></div>
+                <div class="stat"><b data-count="0" id="stTris">0</b><span data-i18n="st_tris">Triangles au total</span></div>
+                <div class="stat"><b data-count="0" id="stFmt">0</b><span data-i18n="st_fmt">Formats proposés</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sph-list" id="sphList"></div>
+        </div>
+      </div>
+
+      <!-- ══════════ VUE LISTE : tous les modèles ══════════ -->
+      <div class="view view-list" id="list" aria-hidden="true">
+        <button class="idx-close x" id="listClose" data-cursor="CLOSE" aria-label="Fermer la liste">✕</button>
+        <div class="list-in">
+          <div class="list-head">
+            <div class="kicker rv"><i></i>( <span data-i18n="list_kicker">Liste</span> ) — <b>data/*</b></div>
+            <h2 class="p-title split" data-split><span class="l"><span class="li" style="--i:0" data-i18n="list_t1">Tous les</span></span><span class="l"><span class="li ol" style="--i:1" data-i18n="list_t2">modèles</span></span></h2>
+            <p class="lead rv" style="--d:.1s" data-i18n="list_lead">Tous les modèles de la bibliothèque. Cliquez une ligne pour l’ouvrir en détail.</p>
+          </div>
+          <div class="list-bar rv" style="--d:.15s">
+            <div class="lchips" id="listCats" role="group" aria-label="Formats"></div>
+            <div class="lsort" id="listSort" role="group" aria-label="Tri"></div>
+            <span class="lcount" id="listCount" aria-live="polite"></span>
+          </div>
+          <div class="list-table rv" style="--d:.2s">
+            <div class="lrow lhead" aria-hidden="true">
+              <span class="l-n">Nº</span><span class="l-th"></span>
+              <span data-i18n="list_col_name">Modèle</span>
+              <span class="l-cat c-hide" data-i18n="list_col_tris">Triangles</span>
+              <span class="l-maps c-hide" data-i18n="list_col_verts">Sommets</span>
+              <span class="l-tile c-hide" data-i18n="list_col_size">Poids</span>
+              <span class="l-prov" data-i18n="list_col_prov">Fabricant</span>
+              <span class="l-rat c-hide" data-i18n="list_col_fmt">Formats</span>
+            </div>
+            <ol id="listRows" class="list-rows"></ol>
+            <p class="list-empty" id="listEmpty" hidden data-i18n="list_empty">Aucun modèle pour l’instant.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ══════════ MENU ══════════ -->
+<div id="menu" class="ov menu" aria-hidden="true">
+  <button class="menu-close x" id="menuClose" aria-label="Fermer le menu">✕</button>
+  <div class="wrap menu-in">
+    <div class="kicker" style="margin-bottom:34px"><i></i>Tunisian Asset® — Modèles 3D</div>
+    <div class="menu-cols">
+      <nav class="menu-nav" aria-label="Navigation">
+        <button class="m-link on" data-act="detail" data-cursor="OPEN"><em>01</em><span class="l"><span class="li" data-i18n="m_detail">Détail</span></span></button>
+        <button class="m-link" data-act="index" data-cursor="OPEN"><em>02</em><span class="l"><span class="li" data-i18n="m_index">Index</span></span></button>
+        <button class="m-link" data-act="list" data-cursor="OPEN"><em>03</em><span class="l"><span class="li" data-i18n="m_list">Liste</span></span></button>
+        <button class="m-link" data-act="search" data-cursor="OPEN"><em>04</em><span class="l"><span class="li" data-i18n="m_search">Rechercher</span></span></button>
+        <button class="m-link" data-act="moodboard" data-cursor="OPEN"><em>05</em><span class="l"><span class="li" data-i18n="m_mood">Moodboards</span></span></button>
+      </nav>
+      <div class="menu-side">
+        <div><div class="lab" data-i18n="m_lang">Langue</div>
+          <div class="lang" id="langMenu" role="group" aria-label="Langue / Language" data-lang="fr"><span class="lang-pill"></span><button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button></div>
+        </div>
+        <div><div class="lab" data-i18n="m_anim">Animations</div>
+          <div class="lang" id="animMenu" role="group" aria-label="Animations" data-anim="full"><span class="lang-pill"></span><button data-anim="full" class="on" data-i18n="anim_full">Complètes</button><button data-anim="calm" data-i18n="anim_calm">Apaisées</button></div>
+        </div>
+        <div class="m-src" id="menuSrc">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MOODBOARD — SHOWROOM MURAL 3D ══════════
+     Sélection de modèles sur un mur vertical : planches nommées,
+     modèles réels (GLB) posés sur le mur, éclairage et finitions. -->
+<section id="mbEditor" aria-hidden="true">
+  <div class="mbe-bar">
+    <div class="mbe-left">
+      <button class="icon-btn" id="closeMbEditorBtn" title="Retour à la bibliothèque">←</button>
+      <input type="text" class="mbe-title-input" id="mbTitleInput" value="Showroom — Modèles" />
+      <span class="mbe-badge">SHOWROOM 3D</span>
+    </div>
+    <div class="mbe-right">
+      <button class="btn-outline" id="mbResetViewBtn" data-i18n="mb_reset">Vue initiale</button>
+      <button class="btn-outline" id="mbPickOpenBtn" data-i18n="mb_add">+ Modèle</button>
+      <button class="btn-orange" id="mbExportBtn" data-i18n="mb_export">Export PNG</button>
+    </div>
+  </div>
+
+  <div class="mbe-main">
+    <div class="mbe-stage">
+      <canvas id="cv-mb"></canvas>
+      <div class="mbe-hud">
+        <strong data-i18n="mb_hud_l">CLIC GAUCHE</strong> <span data-i18n="mb_hud1">Sélectionner / Déplacer sur le mur</span><br>
+        <strong data-i18n="mb_hud_b">FOND · CLIC GAUCHE</strong> <span data-i18n="mb_hud2">Orbiter</span> · <strong data-i18n="mb_hud_r">CLIC DROIT</strong> <span data-i18n="mb_hud3">Pan</span> · <strong data-i18n="mb_hud_w">MOLETTE</strong> <span data-i18n="mb_hud4">Zoom</span>
+      </div>
+      <div class="mbe-float" id="mbeFloat" hidden>
+        <span class="mbe-float-name" id="fltName">—</span>
+        <span class="mbe-badge" id="fltTris">—</span>
+        <div class="mbe-sep"></div>
+        <button class="mbe-mini-btn" id="fltRotL" title="Pivoter -15°">↺</button>
+        <span id="fltRotVal">0°</span>
+        <button class="mbe-mini-btn" id="fltRotR" title="Pivoter +15°">↻</button>
+        <div class="mbe-sep"></div>
+        <button class="mbe-mini-btn" id="fltScaleDown">−</button>
+        <span id="fltScaleVal">1.0×</span>
+        <button class="mbe-mini-btn" id="fltScaleUp">+</button>
+        <div class="mbe-sep"></div>
+        <button class="mbe-mini-btn" id="fltDel" title="Supprimer">✕</button>
+      </div>
+    </div>
+
+    <aside class="mbe-side">
+      <div class="mbe-sec">
+        <div class="mbe-sec-hd">
+          <span data-i18n="mb_wall">Finition du mur</span>
+          <input type="color" id="wallCustomColor" value="#EDE4D8" title="Couleur personnalisée" style="width:22px;height:18px;cursor:pointer;border:1px solid var(--hair);" />
+        </div>
+        <div class="wall-swatches" id="wallSwatches">
+          <button class="wall-btn active" data-wall="#EDE4D8"><span class="wall-dot" style="background:#EDE4D8"></span><span data-i18n="mb_w1">Enduit Chaud</span></button>
+          <button class="wall-btn" data-wall="#F8F8F6"><span class="wall-dot" style="background:#F8F8F6"></span><span data-i18n="mb_w2">Blanc Mat</span></button>
+          <button class="wall-btn" data-wall="#2A2D30"><span class="wall-dot" style="background:#2A2D30"></span><span data-i18n="mb_w3">Ardoise</span></button>
+          <button class="wall-btn" data-wall="#DDD0BC"><span class="wall-dot" style="background:#DDD0BC"></span><span data-i18n="mb_w4">Travertin</span></button>
+        </div>
+      </div>
+
+      <div class="mbe-sec">
+        <div class="mbe-sec-hd"><span data-i18n="mb_scene">Scène &amp; éclairage</span></div>
+        <div class="ctrl-row"><span data-i18n="mb_grid">Grille murale</span><button class="mbe-mini-btn" id="mbGridToggle">ON</button></div>
+        <div class="ctrl-row"><span data-i18n="mb_light">Angle lumière</span><input type="range" id="mbLightAngle" min="-70" max="70" value="32" /></div>
+        <div class="ctrl-row"><span data-i18n="mb_int">Intensité</span><input type="range" id="mbLightInt" min="0.5" max="2.0" step="0.05" value="1.25" /></div>
+      </div>
+
+      <div class="mbe-sec" id="sideEmptyHint">
+        <div style="font-family:var(--mono);font-size:10.5px;color:var(--mut);line-height:1.5;" data-i18n="mb_hint">
+          Cliquez sur un modèle du mur pour l’ajuster — rotation, échelle, suppression.
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- MODALS: gestion des planches + ajout au moodboard + sélecteur de modèles -->
+<div class="modal-bg" id="mbBoards" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 data-i18n="mb_boards_h">Mes Moodboards</h3>
+      <button class="icon-btn" data-close="mbBoards" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-bd">
+      <div id="boardsList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;"></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="newBoardName" data-i18n-ph="mb_new_name" placeholder="Nom du nouveau moodboard…" style="flex:1;border:1px solid var(--hair);padding:8px 10px;font-family:var(--mono);font-size:11px;" />
+        <button class="btn-orange" id="createBoardBtn" data-i18n="mb_create">Créer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="mbAdd" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 data-i18n="mb_add_h">Ajouter au Moodboard</h3>
+      <button class="icon-btn" data-close="mbAdd" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-bd">
+      <p style="font-family:var(--mono);font-size:11px;color:var(--ink2);margin-bottom:14px;">
+        <span data-i18n="mb_add_model">Modèle :</span> <strong id="addMatName" style="color:var(--ink);"></strong>
+      </p>
+      <label for="addBoardSelect" style="display:block;font-family:var(--mono);font-size:10px;color:var(--mut);margin-bottom:6px;text-transform:uppercase;" data-i18n="mb_add_board">Moodboard cible</label>
+      <select class="ctrl-select" id="addBoardSelect"></select>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-outline" data-close="mbAdd" data-i18n="mb_cancel">Annuler</button>
+      <button class="btn-orange" id="confirmAddMbBtn" data-i18n="mb_add_open">Ajouter &amp; Ouvrir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="mbPick" aria-hidden="true">
+  <div class="modal-box wide">
+    <div class="modal-hd">
+      <h3 data-i18n="mb_pick_h">Ajouter un modèle au mur</h3>
+      <button class="icon-btn" data-close="mbPick" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-bd">
+      <div class="idx-grid" id="pickGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Bibliothèques libres, servies depuis le site (aucune requête externe) -->
+<script src="js/vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/mb3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "site": {
+    "brand": "Tunisian Asset",
+    "tagline": "3D Model Viewer",
+    "logo": "https://cdn.example.com/img/logo.png",
+    "favicon": "https://cdn.example.com/img/favicon.png",
+    "coords": "N 36.8065° — E 10.1815°"
+  },
+  "models": [
+    {
+      "id": "chair-002",
+      "title": "Chair — 002",
+      "description": "Upholstered chair — single mesh, 4K PBR texture set.",
+      "texture_set": "4K PBR",
+      "manufacturer": "Fabricant Démo — Exemple",
+      "view_file": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/SheenChair.glb",
+      "drawing": {
+        "dxf": "",
+        "dwg": "https://cdn.example.com/models/chair-002/chair-002.dwg"
+      },
+      "polycount": 6368,
+      "vertices": 5001,
+      "meshes": 1,
+      "files": {
+        "GLB": {
+          "path": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/SheenChair.glb",
+          "size": 4396728,
+          "note": "glTF binary — direct link"
+        },
+        "FBX": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.fbx",
+          "size": 24269500
+        },
+        "SKP": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.skp",
+          "size": 23575341
+        },
+        "MAX": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.max",
+          "size": 1458176
+        },
+        "USDZ": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.usdz",
+          "size": 22799635
+        },
+        "DWG": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.dwg",
+          "size": 145191,
+          "note": "AutoCAD 2018 binary (proprietary)"
+        },
+        "OBJ": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.obj",
+          "mtl": "https://cdn.example.com/models/chair-002/chair-002.mtl",
+          "size": 1143156,
+          "note": "OBJ + MTL + 4K textures — host the whole folder"
+        }
+      },
+      "manufacturer_url": "https://example.com",
+      "thumb": "https://picsum.photos/seed/chair-002/640/480"
+    },
+    {
+      "id": "lamp-001",
+      "title": "Lamp — 001",
+      "description": "Nine-part lamp — one 4K PBR texture per part, DXF drawing included.",
+      "texture_set": "4K PBR × 9",
+      "manufacturer": "Fabricant Démo — Exemple",
+      "view_file": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb",
+      "drawing": {
+        "dxf": "https://cdn.example.com/models/lamp-001/lamp-001.dxf",
+        "dwg": "https://cdn.example.com/models/lamp-001/lamp-001.dwg"
+      },
+      "polycount": 13178,
+      "vertices": 8643,
+      "meshes": 9,
+      "files": {
+        "GLB": {
+          "path": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb",
+          "size": 9564264,
+          "note": "glTF binary — direct link"
+        },
+        "FBX": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.fbx",
+          "size": 40327148
+        },
+        "SKP": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.skp",
+          "size": 40968412
+        },
+        "MAX": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.max",
+          "size": 2002944
+        },
+        "USDZ": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.usdz",
+          "size": 39278389
+        },
+        "DWG": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.dwg",
+          "size": 145191,
+          "note": "AutoCAD 2018 binary (proprietary)"
+        },
+        "DXF": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.dxf",
+          "size": 4661088,
+          "note": "Technical drawing (R12 ASCII)"
+        },
+        "OBJ": {
+          "path": "https://cdn.example.com/models/lamp-001/lamp-001.obj",
+          "mtl": "https://cdn.example.com/models/lamp-001/lamp-001.mtl",
+          "size": 3898663,
+          "note": "OBJ + MTL + textures — host the whole folder"
+        }
+      },
+      "manufacturer_url": "https://example.com",
+      "thumb": "https://picsum.photos/seed/lamp-001/640/480"
+    }
+  ]
+}
