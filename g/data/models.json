@@ -1,0 +1,157 @@
+{
+  "site": {
+    "brand": "Tunisian Asset",
+    "tagline": "3D Model Viewer",
+    "logo": "https://cdn.example.com/img/logo.png",
+    "favicon": "https://cdn.example.com/img/favicon.png",
+    "coords": "N 36.8065° — E 10.1815°"
+  },
+  "models": [
+    {
+      "id": "chair-002",
+      "title": "Chair — 002",
+      "description": "Upholstered chair — single mesh, 4K PBR texture set.",
+      "texture_set": "4K PBR",
+      "manufacturer": "Fabricant Démo — Exemple",
+      "view_file": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/SheenChair.glb",
+      "drawing": {
+        "dxf": "",
+        "dwg": "https://cdn.example.com/models/chair-002/chair-002.dwg"
+      },
+      "polycount": 6368,
+      "vertices": 5001,
+      "meshes": 1,
+      "files": {
+        "GLB": {
+          "path": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/SheenChair.glb",
+          "size": 4396728,
+          "note": "glTF binary — direct link"
+        },
+        "FBX": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.fbx",
+          "size": 24269500
+        },
+        "SKP": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.skp",
+          "size": 23575341
+        },
+        "MAX": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.max",
+          "size": 1458176
+        },
+        "USDZ": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.usdz",
+          "size": 22799635
+        },
+        "DWG": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.dwg",
+          "size": 145191,
+          "note": "AutoCAD 2018 binary (proprietary)"
+        },
+        "OBJ": {
+          "path": "https://cdn.example.com/models/chair-002/chair-002.obj",
+          "mtl": "https://cdn.example.com/models/chair-002/chair-002.mtl",
+          "size": 1143156,
+          "note": "OBJ + MTL + 4K textures — host the whole folder"
+        }
+      },
+      "manufacturer_url": "https://example.com",
+      "thumb": "https://picsum.photos/seed/chair-002/640/480"
+    },
+    {
+      "id": "armchair-002",
+      "title": "Armchair — 002",
+      "description": "Walnut-frame armchair with cream upholstery — one PBR texture set. Six source formats hosted on Google Drive.",
+      "texture_set": "PBR × 3",
+      "manufacturer": "Client — Google Drive",
+      "view_file": "https://drive.usercontent.google.com/download?id=1SbQhZSgPrh3sCrgySbHE5HJoqMQzaoIS&export=download&confirm=t",
+      "drawing": {
+        "dxf": "",
+        "dwg": "https://drive.usercontent.google.com/download?id=1Fp-cb14SpuhbFOrEXdXYrneDQxUUf4yn&export=download&confirm=t"
+      },
+      "polycount": 6368,
+      "vertices": 5001,
+      "meshes": 1,
+      "files": {
+        "GLB": {
+          "path": "https://drive.usercontent.google.com/download?id=1SbQhZSgPrh3sCrgySbHE5HJoqMQzaoIS&export=download&confirm=t",
+          "size": 25945680,
+          "note": "glTF binary — direct link"
+        },
+        "FBX": {
+          "path": "https://drive.usercontent.google.com/download?id=1JkOta36VvAbjC5t_DY2v0sFTmUQ0PmI_&export=download&confirm=t",
+          "size": 24269500
+        },
+        "SKP": {
+          "path": "https://drive.usercontent.google.com/download?id=10uGEy_K6O8eaqY88mJSdrrhGZ20bQDAf&export=download&confirm=t",
+          "size": 23575341
+        },
+        "MAX": {
+          "path": "https://drive.usercontent.google.com/download?id=1R1xsjUabu8pLZwju7SerNudCo2lxocKl&export=download&confirm=t",
+          "size": 1458176
+        },
+        "USDZ": {
+          "path": "https://drive.usercontent.google.com/download?id=1CJUJCO5E-m32VESqzSnuqCariHUNbwT7&export=download&confirm=t",
+          "size": 22799635
+        },
+        "DWG": {
+          "path": "https://drive.usercontent.google.com/download?id=1Fp-cb14SpuhbFOrEXdXYrneDQxUUf4yn&export=download&confirm=t",
+          "size": 145191,
+          "note": "AutoCAD binary (proprietary)"
+        }
+      },
+      "manufacturer_url": "https://drive.google.com/drive/folders/1PHikxqoiKVja-Y8DAvLwah0URkdZEokB?usp=sharing",
+      "thumb": "https://drive.google.com/thumbnail?id=1SbQhZSgPrh3sCrgySbHE5HJoqMQzaoIS&sz=w640"
+    },
+    {
+      "id": "lamp-001",
+      "title": "Lamp — 001",
+      "description": "Nine-part table lamp — sculpted stone base, fabric shade, PBR textures. DXF drawing included, all files on Google Drive.",
+      "texture_set": "PBR × 3",
+      "manufacturer": "Client — Google Drive",
+      "view_file": "https://drive.usercontent.google.com/download?id=1_2MRKtq-HBc4uPD-UIG96pPSxnTWK3Zy&export=download&confirm=t",
+      "drawing": {
+        "dxf": "https://drive.usercontent.google.com/download?id=1cTvxwqTtlBniACsx0IuVGQv22I9nsYDk&export=download&confirm=t",
+        "dwg": "https://drive.usercontent.google.com/download?id=1K-Bodzt7DmkA--BNeLOiCCWE-prppkqX&export=download&confirm=t"
+      },
+      "polycount": 13178,
+      "vertices": 8643,
+      "meshes": 9,
+      "files": {
+        "GLB": {
+          "path": "https://drive.usercontent.google.com/download?id=1_2MRKtq-HBc4uPD-UIG96pPSxnTWK3Zy&export=download&confirm=t",
+          "size": 42492456,
+          "note": "glTF binary — direct link"
+        },
+        "FBX": {
+          "path": "https://drive.usercontent.google.com/download?id=1hyiv_X6GEoGxCkbR-p3cs28crkVyvcuv&export=download&confirm=t",
+          "size": 40327148
+        },
+        "SKP": {
+          "path": "https://drive.usercontent.google.com/download?id=1JPaqkRD3Enitp4X31p6gCZIohjEpFMyC&export=download&confirm=t",
+          "size": 40968412
+        },
+        "MAX": {
+          "path": "https://drive.usercontent.google.com/download?id=18GrI1BNwWuYH-OIEpL-emlF2D-R7Sd8n&export=download&confirm=t",
+          "size": 2002944
+        },
+        "USDZ": {
+          "path": "https://drive.usercontent.google.com/download?id=1sENSibwt-sXQuBuZmOqaVh5WoPTuR0fc&export=download&confirm=t",
+          "size": 39278389
+        },
+        "DWG": {
+          "path": "https://drive.usercontent.google.com/download?id=1K-Bodzt7DmkA--BNeLOiCCWE-prppkqX&export=download&confirm=t",
+          "size": 145191,
+          "note": "AutoCAD binary (proprietary)"
+        },
+        "DXF": {
+          "path": "https://drive.usercontent.google.com/download?id=1cTvxwqTtlBniACsx0IuVGQv22I9nsYDk&export=download&confirm=t",
+          "size": 4661088,
+          "note": "Technical drawing"
+        }
+      },
+      "manufacturer_url": "https://drive.google.com/drive/folders/1nV-EoBQn_GXfqV2oFKxUPCS5wdrZN2F7?usp=sharing",
+      "thumb": "https://drive.google.com/thumbnail?id=1_2MRKtq-HBc4uPD-UIG96pPSxnTWK3Zy&sz=w640"
+    }
+  ]
+}
