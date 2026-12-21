@@ -2,9 +2,24 @@
   "site": {
     "brand": "Tunisian Asset",
     "tagline": "3D Model Viewer",
-    "logo": "",
+    "logo": "logo.png",
     "favicon": "",
     "coords": "N 36.8065° — E 10.1815°"
   },
-  "models": []
+  "models": [
+    {
+      "id": "001",
+      "title": "chair",
+      "view_file": "",
+      "texture_set": "fgfg",
+      "files": {
+        "GLB": {
+          "path": "https://drive.google.com/uc?export=download&id=1_2MRKtq-HBc4uPD-UIG96pPSxnTWK3Zy"
+        }
+      },
+      "drawing": {
+        "dxf": "https://drive.google.com/uc?export=download&id=1cTvxwqTtlBniACsx0IuVGQv22I9nsYDk"
+      }
+    }
+  ]
 }
