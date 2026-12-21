@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="FAB 3D — N° 03 · Monographie interactive : l'impression 3D (fabrication additive) en architecture et design d'intérieur. 7 chapitres, 2 vidéos.">
+<title>FAB 3D — N° 03 · Impression 3D en Architecture (Édition 3D Studio)</title>
+<link rel="preconnect" href="https://www.youtube.com" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="glCanvas" aria-label="Monographie 3D FAB 3D N° 03"></canvas>
+
+<header class="topbar">
+  <div class="tb-group">
+    <button class="tb-btn" id="btnIndex" type="button">Index</button>
+    <button class="tb-btn" id="btnGallery" type="button">Galerie HD</button>
+    <button class="tb-btn" id="btnVideos" type="button">▶ Vidéos</button>
+    <div class="tb-brand">
+      <strong>FAB 3D</strong>
+      <span>N° 03 · Architecture</span>
+    </div>
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn" id="btnSky" type="button" title="Cycle d'éclairage">Auto · Pages</button>
+    <button class="tb-btn" id="btnQuality" type="button" title="Qualité du rendu 3D">Qualité: Haute</button>
+    <button class="tb-btn" id="btnReset" type="button" title="Réinitialiser la caméra (R)">Reset</button>
+    <button class="tb-btn" id="btnFs" type="button" title="Plein écran">⛶</button>
+  </div>
+</header>
+
+<aside class="drawer" id="drawer" aria-label="Sommaire">
+  <div class="drawer-head">
+    <span>Sommaire · 7 Chap. + Vidéos</span>
+    <button class="modal-close" id="btnCloseDrawer" type="button">×</button>
+  </div>
+  <div class="drawer-list" id="drawerList"></div>
+</aside>
+
+<div class="vid-chip-bar" id="vidChipBar">
+  <button class="vid-chip" type="button" data-vidx="0">▶ Vidéo 01 · 3DCP (0:11)</button>
+  <button class="vid-chip" type="button" data-vidx="1">▶ Vidéo 02 · Co Print (0:24)</button>
+</div>
+
+<div class="drag-hint" id="dragHint">Glissez une page pour la rouler · Molette : zoom curseur · Double-clic : reset</div>
+<div class="load-badge" id="loadBadge">Initialisation 3D…</div>
+
+<footer class="ctrl-wrap">
+  <div class="ctrl-dock">
+    <button class="ctrl-btn" id="btnFirst" type="button" aria-label="Première page">|&lt;</button>
+    <button class="ctrl-btn" id="btnPrev" type="button" aria-label="Page précédente">&lt;</button>
+    <div class="ctrl-center">
+      <div class="ctrl-status" id="statusTxt">Couverture · FAB 3D</div>
+      <div class="ctrl-meta">
+        <div class="sky-rail" id="skyRail" title="Cliquer pour naviguer dans l'ouvrage et la lumière">
+          <div class="sky-thumb" id="skyThumb"></div>
+        </div>
+        <span class="sky-lbl" id="skyLbl">Minuit</span>
+      </div>
+    </div>
+    <button class="ctrl-btn" id="btnNext" type="button" aria-label="Page suivante">&gt;</button>
+    <button class="ctrl-btn" id="btnLast" type="button" aria-label="Dernière page">&gt;|</button>
+  </div>
+</footer>
+
+<!-- GALLERY MODAL (ALL PHOTOS, NOW SELF-HOSTED & UNIQUE) -->
+<div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-label="Galerie photographique HD">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span>Galerie HD · Toutes les planches originales de FAB 3D N° 03</span>
+      <button class="modal-close" type="button" id="btnCloseGallery">Fermer</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Aperçu photo HD">
+  <div class="modal-panel" style="width:min(860px,100%);">
+    <div class="modal-head">
+      <span id="lbTitle">Planche</span>
+      <button class="modal-close" type="button" id="btnCloseLb">Fermer</button>
+    </div>
+    <div class="lb-body">
+      <img id="lbImg" alt="">
+      <div class="lb-meta" id="lbMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER MODAL (PLAYS INLINE IN THE BROWSER) -->
+<div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo intégré">
+  <div class="modal-panel" style="width:min(460px,100%);">
+    <div class="modal-head">
+      <span id="vmTitle">Vidéo</span>
+      <button class="modal-close" type="button" id="btnCloseVideo">Fermer</button>
+    </div>
+    <div class="video-modal-body">
+      <div class="vm-stage" id="vmStage"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <a class="vm-btn" id="vmExternal" href="#" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
+        <button class="vm-btn ghost" id="vmEmbedBtn" type="button">Essayer le lecteur intégré</button>
+      </div>
+      <div id="vmNote" style="font-family:var(--font-mono);font-size:0.54rem;text-align:center;color:rgba(244,242,236,0.72);line-height:1.4;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Application modules (classic scripts, shared global scope, loaded in order) -->
+<script src="js/vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/compositor.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/book.js"></script>
+<script src="js/interaction.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
