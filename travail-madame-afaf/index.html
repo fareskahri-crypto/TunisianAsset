@@ -1,144 +1,3947 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>FAB 3D — N° 03 · Impression 3D en Architecture</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- strict-origin-when-cross-origin sends a valid HTTP Referer to YouTube embeds on http/https -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>FAB 3D — N° 03 · Impression 3D en Architecture (Édition Finale)</title>
+<link rel="preconnect" href="https://3dprinting.com" crossorigin>
+<link rel="preconnect" href="https://static-2026.dezeen.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+<link rel="preload" as="image" href="https://3dprinting.com/wp-content/uploads/3d-printed-neva-home-local-stone-1.webp" fetchpriority="high" referrerpolicy="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --studio-top: #c4c6c2;
+    --studio-mid: #aeb0ac;
+    --studio-bot: #969894;
+    --paper-cover: #efefec;
+    --paper: #f5f4f0;
+    --paper-tint: #eae9e4;
+    --paper-edge: #e3e0d8;
+    --paper-edge-dark: #bfb9ad;
+    --ink: #24221f;
+    --ink-muted: #5c5954;
+    --ink-soft: #7f7b75;
+    --rule: #c6c5c0;
+    --rule-strong: #9f9d97;
 
-  <!-- Performance hints: early DNS/TLS & hero cover preload -->
-  <link rel="preconnect" href="https://3dprinting.com" crossorigin>
-  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="https://3dprinting.com/wp-content/uploads/3d-printed-neva-home-local-stone-1.webp" fetchpriority="high" referrerpolicy="no-referrer">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  <!-- Modular Stylesheets (parallel HTTP/2 fetch & granular browser caching on GitHub Pages) -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/book-3d.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/responsive.css">
+    --bar-h: 52px;
+    --ctrl-h: 60px;
+
+    /* Locked 3:4 portrait editorial page ratio */
+    --page-w: min(calc((100vw - 88px) / 2), calc((100dvh - 156px) * 0.75), 550px);
+    --page-h: calc(var(--page-w) * 1.333333);
+
+    /* Single-page sizing for phones & portrait screens (strict 3:4, zero stretch) */
+    --single-w: min(calc(100vw - 32px), calc((100dvh - 144px) * 0.75), 540px);
+    --single-h: calc(var(--single-w) * 1.333333);
+
+    /* Procedural textures & studio sunlight variables */
+    --paper-grain-url: none;
+    --paper-sheen-grain-url: none;
+    --sun-power: 1.0;
+    --sun-warmth: 1.0;
+    --sun-rx: 70%;
+    --sun-ry: 18%;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(155deg, var(--studio-top) 0%, var(--studio-mid) 48%, var(--studio-bot) 100%);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
+  }
+
+  /* Studio grey table atmosphere + warm directional architectural window sunlight */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 78% 66% at var(--sun-rx) var(--sun-ry),
+        rgba(255, 249, 232, calc(0.46 * var(--sun-power))) 0%,
+        rgba(255, 244, 218, calc(0.18 * var(--sun-power) * var(--sun-warmth))) 34%,
+        transparent 70%),
+      radial-gradient(ellipse at 50% 96%, rgba(18,16,14,0.24), transparent 58%);
+    z-index: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Soft diagonal window sunlight shafts falling across the studio backdrop */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -14%;
+    pointer-events: none;
+    opacity: calc(0.58 * var(--sun-power));
+    background:
+      linear-gradient(124deg,
+        transparent 12%,
+        rgba(255, 250, 236, 0.16) 22%,
+        rgba(255, 250, 236, 0.04) 29%,
+        transparent 34%,
+        rgba(255, 249, 234, 0.2) 46%,
+        rgba(255, 247, 228, 0.07) 55%,
+        transparent 63%,
+        rgba(255, 251, 240, 0.1) 74%,
+        transparent 82%);
+    filter: blur(18px);
+    z-index: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--bar-h);
+    padding: 0 12px;
+    padding-top: env(safe-area-inset-top);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .tb-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+
+  .tb-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(244,244,242,0.88);
+    border: 1px solid var(--rule);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .tb-brand strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+
+  .tb-brand span {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .tb-btn {
+    appearance: none;
+    background: rgba(244,244,242,0.88);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    padding: 6px 9px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .tb-btn:hover, .tb-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 580px) {
+    .tb-brand span { display: none; }
+    .tb-btn { padding: 6px 7px; font-size: 0.6rem; }
+  }
+
+  /* ---------- STAGE ---------- */
+  .stage {
+    position: fixed;
+    inset: var(--bar-h) 0 var(--ctrl-h) 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    touch-action: none;
+    overflow: hidden;
+  }
+
+  /* ---------- COATED BRILLIANT PAPER TEXTURE & SUNLIGHT REFLECTION ---------- */
+  /* Tactile cellulose fiber & coated art-stock grain layered across paper + photos */
+  .paper-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 18;
+    background-image: var(--paper-grain-url);
+    background-size: 256px 256px;
+    opacity: 0.46;
+    mix-blend-mode: multiply;
+  }
+
+  /* Dynamic physical sunlight reflection + specular sheen + curvature lighting */
+  .paper-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    --spec-pos: 70%;
+    --spec-y: 24%;
+    --spec-alpha: 0.22;
+    --shade-alpha: 0;
+    --bend-alpha: 0;
+    --arch-side: 90deg;
+    background:
+      /* Brilliant directional sunlight specular flash gliding across coated paper */
+      linear-gradient(108deg,
+        transparent calc(var(--spec-pos) - 26%),
+        rgba(255, 251, 238, calc(var(--spec-alpha) * 0.36 * var(--sun-power))) calc(var(--spec-pos) - 11%),
+        rgba(255, 254, 248, calc(var(--spec-alpha) * 1.18 * var(--sun-power))) var(--spec-pos),
+        rgba(255, 250, 236, calc(var(--spec-alpha) * 0.42 * var(--sun-power))) calc(var(--spec-pos) + 10%),
+        transparent calc(var(--spec-pos) + 26%)),
+      /* Warm sunlit ambient window reflection pool */
+      radial-gradient(ellipse 84% 72% at var(--spec-pos) var(--spec-y),
+        rgba(255, 248, 228, calc(0.2 * var(--sun-power) * var(--sun-warmth))),
+        transparent 68%),
+      /* Curved paper arch catchlight & flexible bend ridge while turning */
+      linear-gradient(var(--arch-side),
+        rgba(255, 255, 252, calc(0.11 + var(--bend-alpha) * 0.26)) 8%,
+        rgba(255, 255, 252, calc(var(--bend-alpha) * 0.14)) 28%,
+        transparent 56%,
+        rgba(24, 21, 18, calc(var(--bend-alpha) * 0.08)) 100%),
+      /* Lambertian cosine shading as page turns away from window light */
+      linear-gradient(90deg,
+        rgba(22, 19, 16, var(--shade-alpha)),
+        rgba(22, 19, 16, calc(var(--shade-alpha) * 0.86)));
+  }
+
+  .face-back .paper-light {
+    --arch-side: 270deg;
+  }
+
+  /* Moving cast shadow projected onto the stationary page beneath a turning leaf */
+  .paper-cast {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 22;
+    opacity: 0;
+    --cast-edge: 0%;
+    --cast-soft: 18%;
+    --cast-strength: 0;
+    background: linear-gradient(90deg,
+      rgba(15, 13, 11, calc(var(--cast-strength) * 0.6)) 0%,
+      rgba(18, 16, 13, calc(var(--cast-strength) * 0.36)) var(--cast-edge),
+      transparent calc(var(--cast-edge) + var(--cast-soft)));
+  }
+
+  .face-back .paper-cast {
+    background: linear-gradient(270deg,
+      rgba(15, 13, 11, calc(var(--cast-strength) * 0.6)) 0%,
+      rgba(18, 16, 13, calc(var(--cast-strength) * 0.36)) var(--cast-edge),
+      transparent calc(var(--cast-edge) + var(--cast-soft)));
+  }
+
+  /* Glossy coated offset-ink reflection specifically illuminating photographs */
+  .plate::after,
+  .plate-bleed::after,
+  .cf-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    background:
+      /* Crisp brilliant satin-gloss specular highlight across printed photographic ink */
+      linear-gradient(112deg,
+        transparent calc(var(--spec-pos, 70%) - 22%),
+        rgba(255, 252, 242, calc(var(--spec-alpha, 0.2) * 0.48 * var(--sun-power))) calc(var(--spec-pos, 70%) - 7%),
+        rgba(255, 255, 252, calc(var(--spec-alpha, 0.2) * 1.25 * var(--sun-power))) var(--spec-pos, 70%),
+        rgba(255, 251, 238, calc(var(--spec-alpha, 0.2) * 0.52 * var(--sun-power))) calc(var(--spec-pos, 70%) + 7%),
+        transparent calc(var(--spec-pos, 70%) + 22%)),
+      /* Warm diagonal sunlight caustics gently grazing the image surface */
+      radial-gradient(ellipse 90% 75% at var(--spec-pos, 70%) var(--spec-y, 24%),
+        rgba(255, 248, 228, calc(0.16 * var(--sun-power) * var(--sun-warmth))),
+        transparent 66%),
+      /* Micro satin-coated paper sparkles */
+      var(--paper-sheen-grain-url);
+    background-size: 100% 100%, 100% 100%, 240px 240px;
+    mix-blend-mode: screen;
+    opacity: 0.78;
+  }
+
+  /* Micro paper fiber tooth embedded directly onto photographs so ink feels printed on paper */
+  .plate::before,
+  .plate-bleed::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background-image: var(--paper-grain-url);
+    background-size: 210px 210px;
+    mix-blend-mode: soft-light;
+    opacity: 0.42;
+  }
+
+  /* Subtle corner-grab sheen indicator on hover */
+  .corner-hint {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 78px;
+    height: 78px;
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0;
+    transition: opacity 0.26s ease;
+    background: radial-gradient(circle at 100% 100%,
+      rgba(255,255,252,0.62) 0%,
+      rgba(255,254,248,0.22) 38%,
+      transparent 74%);
+  }
+
+  .face-back .corner-hint {
+    right: auto;
+    left: 0;
+    background: radial-gradient(circle at 0% 100%,
+      rgba(255,255,252,0.62) 0%,
+      rgba(255,254,248,0.22) 38%,
+      transparent 74%);
+  }
+
+  /* ---------- 3D TWO-PAGE SPREAD MODE (DESKTOP / LANDSCAPE) ---------- */
+  .book-viewport {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    perspective: 2400px;
+    perspective-origin: 50% 45%;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body.mode-spread .book-viewport {
+    display: flex;
+  }
+
+  .book {
+    position: relative;
+    width: var(--page-w);
+    height: var(--page-h);
+    transform-style: preserve-3d;
+    --book-shift: 0px;
+    --tilt-x: 5deg;
+    --tilt-y: 0deg;
+    transform:
+      translate3d(var(--book-shift), 0px, 0px)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y));
+    will-change: transform;
+    cursor: grab;
+  }
+
+  .book.is-dragging {
+    cursor: grabbing;
+  }
+
+  /* Multi-layered realistic table drop shadow + tight ambient occlusion contact shadow */
+  .book-shadow {
+    position: absolute;
+    left: 50%;
+    top: 3%;
+    width: var(--page-w);
+    height: 99%;
+    transform: translate3d(-50%, 12px, -6px);
+    background:
+      radial-gradient(ellipse 58% 54% at 48% 54%, rgba(16, 14, 12, 0.36), transparent 76%),
+      linear-gradient(125deg, rgba(16, 14, 12, 0.24) 0%, rgba(16, 14, 12, 0.14) 60%, transparent 100%);
+    filter: blur(18px);
+    pointer-events: none;
+    border-radius: 6px;
+  }
+
+  .book-contact-shadow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--page-w);
+    height: var(--page-h);
+    transform: translate3d(-8px, 9px, -1px);
+    background: rgba(18, 16, 13, 0.28);
+    filter: blur(7px);
+    pointer-events: none;
+  }
+
+  /* ---------- 3D PAPER STACKS & BOUND SPINE (PHYSICAL VOLUME) ---------- */
+  .paper-stack {
+    position: absolute;
+    top: 0;
+    width: var(--page-w);
+    height: var(--page-h);
+    transform-style: preserve-3d;
+    pointer-events: none;
+    --depth: 16px;
+  }
+
+  .stack-right { left: 0; }
+  .stack-left { left: calc(-1 * var(--page-w)); }
+
+  .stack-edge {
+    position: absolute;
+    background-color: var(--paper-edge);
+    box-shadow: inset 0 0 8px rgba(36, 32, 26, 0.2);
+  }
+
+  /* Right stack fore-edge (facing +X, stratified coated sheets) */
+  .stack-right .edge-fore {
+    top: 2px;
+    bottom: 2px;
+    left: calc(100% - var(--depth));
+    width: var(--depth);
+    transform-origin: right center;
+    transform: rotateY(90deg);
+    background-image:
+      linear-gradient(180deg, rgba(255,250,236,0.28) 0%, rgba(255,250,236,0.04) 40%, rgba(18,16,13,0.2) 100%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(248,246,240,0.96) 0px,
+        rgba(218,213,202,0.95) 0.85px,
+        rgba(178,172,160,0.88) 1.35px,
+        rgba(242,239,232,0.96) 1.95px
+      );
+    border-top: 1px solid rgba(36,34,31,0.18);
+    border-bottom: 1px solid rgba(36,34,31,0.24);
+  }
+
+  /* Left stack fore-edge (facing -X) */
+  .stack-left .edge-fore {
+    top: 2px;
+    bottom: 2px;
+    left: 0;
+    width: var(--depth);
+    transform-origin: left center;
+    transform: rotateY(-90deg);
+    background-image:
+      linear-gradient(180deg, rgba(255,250,236,0.12) 0%, rgba(18,16,13,0.28) 100%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(242,239,232,0.96) 0px,
+        rgba(210,204,193,0.95) 0.85px,
+        rgba(168,162,150,0.9) 1.35px,
+        rgba(236,233,226,0.96) 1.95px
+      );
+    border-top: 1px solid rgba(36,34,31,0.18);
+    border-bottom: 1px solid rgba(36,34,31,0.24);
+  }
+
+  /* Bottom edge of paper block (facing +Y, prominently visible under reading angle) */
+  .edge-bottom {
+    left: 2px;
+    right: 2px;
+    top: calc(100% - var(--depth));
+    height: var(--depth);
+    transform-origin: center bottom;
+    transform: rotateX(-90deg);
+    background-image:
+      linear-gradient(90deg, rgba(22,20,17,0.3) 0%, rgba(255,252,242,0.12) 30%, rgba(22,20,17,0.18) 100%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(246,243,237,0.96) 0px,
+        rgba(214,209,198,0.95) 0.85px,
+        rgba(174,168,156,0.9) 1.35px,
+        rgba(240,237,230,0.96) 1.95px
+      );
+    border-left: 1px solid rgba(36,34,31,0.18);
+    border-right: 1px solid rgba(36,34,31,0.18);
+  }
+
+  .stack-left .edge-bottom {
+    background-image:
+      linear-gradient(270deg, rgba(22,20,17,0.32) 0%, rgba(255,252,242,0.06) 36%, rgba(22,20,17,0.22) 100%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(240,237,230,0.96) 0px,
+        rgba(206,200,189,0.95) 0.85px,
+        rgba(166,160,148,0.9) 1.35px,
+        rgba(234,231,224,0.96) 1.95px
+      );
+  }
+
+  /* Top edge of paper block (facing -Y) */
+  .edge-top {
+    left: 2px;
+    right: 2px;
+    top: 0;
+    height: var(--depth);
+    transform-origin: center top;
+    transform: rotateX(90deg);
+    background-image:
+      linear-gradient(90deg, rgba(22,20,17,0.22) 0%, rgba(255,253,245,0.24) 40%, rgba(22,20,17,0.12) 100%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(248,246,240,0.96) 0px,
+        rgba(218,213,202,0.95) 0.85px,
+        rgba(180,174,162,0.88) 1.35px,
+        rgba(242,239,232,0.96) 1.95px
+      );
+  }
+
+  /* 3D Bound Book Spine (front & back orientations) */
+  .book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 16px;
+    height: var(--page-h);
+    transform-origin: left center;
+    transform: rotateY(-90deg);
+    background:
+      linear-gradient(90deg,
+        #d6d4ce 0%,
+        #f2f1ed 28%,
+        #e6e4de 58%,
+        #c5c2ba 100%);
+    border-top: 1px solid rgba(36,34,31,0.26);
+    border-bottom: 1px solid rgba(36,34,31,0.3);
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .book-spine span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.24em;
+    color: rgba(36, 34, 31, 0.72);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Open-book deep spine binding crease shadow */
+  .spine-gutter {
+    position: absolute;
+    left: -18px;
+    top: 0;
+    width: 36px;
+    height: var(--page-h);
+    transform: translateZ(17px);
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(22, 19, 16, 0.1) 30%,
+      rgba(16, 14, 12, 0.32) 50%,
+      rgba(22, 19, 16, 0.1) 70%,
+      transparent 100%);
+  }
+
+  /* ---------- 3D LEAVES ---------- */
+  .leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    contain: layout style;
+  }
+
+  .leaf.is-interactive { pointer-events: auto; }
+  .leaf.is-active { will-change: transform; }
+  .leaf.is-culled { visibility: hidden; }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow:
+      0 1px 4px rgba(18,16,14,0.08),
+      inset 0 0 0 1px rgba(36,34,31,0.08);
+  }
+
+  /* Physical paper thickness separation prevents any backface Z-fighting */
+  .face-front {
+    transform: rotateY(0deg) translateZ(0.14px);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .face-back {
+    transform: rotateY(180deg) translateZ(0.14px);
+    border-radius: 2px 0 0 2px;
+  }
+
+  /* Realistic curved bookbinding gutter arch shading */
+  .face-front::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 44px;
+    background: linear-gradient(to right,
+      rgba(16, 14, 12, 0.28) 0%,
+      rgba(16, 14, 12, 0.12) 22%,
+      rgba(255, 253, 246, 0.16) 46%,
+      rgba(255, 253, 246, 0.04) 70%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: 16;
+  }
+
+  .face-back::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 44px;
+    background: linear-gradient(to left,
+      rgba(16, 14, 12, 0.28) 0%,
+      rgba(16, 14, 12, 0.12) 22%,
+      rgba(255, 253, 246, 0.16) 46%,
+      rgba(255, 253, 246, 0.04) 70%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: 16;
+  }
+
+  /* Front Cover & Back Cover debossed French-fold binding crease */
+  .leaf[data-index="0"] .face-front::after {
+    width: 24px;
+    background: linear-gradient(to right,
+      rgba(16, 14, 12, 0.28) 0%,
+      rgba(16, 14, 12, 0.06) 26%,
+      rgba(255, 255, 252, 0.44) 36%,
+      rgba(16, 14, 12, 0.22) 46%,
+      transparent 82%);
+  }
+
+  .leaf[data-index="31"] .face-back::after {
+    width: 24px;
+    background: linear-gradient(to left,
+      rgba(16, 14, 12, 0.28) 0%,
+      rgba(16, 14, 12, 0.06) 26%,
+      rgba(255, 255, 252, 0.44) 36%,
+      rgba(16, 14, 12, 0.22) 46%,
+      transparent 82%);
+  }
+
+  /* Crisp luminous coated-paper outer edge catchlight */
+  .face-front::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(255,255,252,0.8), rgba(226,222,214,0.48));
+    pointer-events: none;
+    z-index: 24;
+  }
+
+  .face-back::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(255,255,252,0.8), rgba(226,222,214,0.48));
+    pointer-events: none;
+    z-index: 24;
+  }
+
+  /* ---------- SINGLE-PAGE 3D MODE (PHONE / PORTRAIT, OPTIMIZED 3-LAYER ENGINE) ---------- */
+  .single-viewport {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    perspective: 1750px;
+    perspective-origin: 50% 46%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body.mode-single .single-viewport {
+    display: flex;
+  }
+
+  .single-book {
+    position: relative;
+    width: var(--single-w);
+    height: var(--single-h);
+    transform-style: preserve-3d;
+    --s-tilt-x: 3deg;
+    --s-tilt-y: 0deg;
+    transform: rotateX(var(--s-tilt-x)) rotateY(var(--s-tilt-y));
+    cursor: grab;
+  }
+
+  .single-book.is-dragging { cursor: grabbing; }
+
+  .single-shadow {
+    position: absolute;
+    inset: 4px -6px -14px -8px;
+    transform: translateZ(-4px);
+    background:
+      radial-gradient(ellipse 68% 58% at 52% 54%, rgba(16, 14, 12, 0.36), transparent 76%),
+      linear-gradient(130deg, rgba(16,14,12,0.22), transparent 80%);
+    filter: blur(14px);
+    pointer-events: none;
+  }
+
+  .single-stack {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    --depth: 12px;
+  }
+
+  .single-stack .edge-fore {
+    top: 2px;
+    bottom: 2px;
+    left: calc(100% - var(--depth));
+    width: var(--depth);
+    transform-origin: right center;
+    transform: rotateY(90deg);
+    background-image:
+      linear-gradient(180deg, rgba(255,250,236,0.26), rgba(18,16,13,0.2)),
+      repeating-linear-gradient(
+        90deg,
+        rgba(248,246,240,0.96) 0px,
+        rgba(218,213,202,0.95) 0.85px,
+        rgba(178,172,160,0.88) 1.35px,
+        rgba(242,239,232,0.96) 1.95px
+      );
+  }
+
+  .single-stack .edge-bottom {
+    left: 2px;
+    right: 2px;
+    top: calc(100% - var(--depth));
+    height: var(--depth);
+    transform-origin: center bottom;
+    transform: rotateX(-90deg);
+  }
+
+  .single-stack .edge-spine {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    transform-origin: left center;
+    transform: rotateY(-90deg);
+    background: linear-gradient(90deg, #dad8d2, #f2f1ed 38%, #c6c3bb);
+    border-top: 1px solid rgba(36,34,31,0.22);
+    border-bottom: 1px solid rgba(36,34,31,0.26);
+  }
+
+  .s-under {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    overflow: hidden;
+    border-radius: 0 2px 2px 0;
+    box-shadow: inset 0 0 0 1px rgba(36,34,31,0.09);
+    transform: translateZ(var(--s-z-under, 11.4px));
+  }
+
+  .s-under::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 30px;
+    background: linear-gradient(to right,
+      rgba(16, 14, 12, 0.25) 0%,
+      rgba(16, 14, 12, 0.1) 28%,
+      rgba(255, 253, 246, 0.14) 50%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: 16;
+  }
+
+  .s-leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transform: translateZ(var(--s-z-top, 12px)) rotateY(0deg);
+  }
+
+  .s-leaf.is-active { will-change: transform, opacity; }
+
+  .s-face-front,
+  .s-face-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(36,34,31,0.09);
+  }
+
+  .s-face-front {
+    transform: rotateY(0deg) translateZ(0.15px);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .s-face-front::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 30px;
+    background: linear-gradient(to right,
+      rgba(16, 14, 12, 0.25) 0%,
+      rgba(16, 14, 12, 0.1) 28%,
+      rgba(255, 253, 246, 0.14) 50%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: 16;
+  }
+
+  .s-face-front::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(255,255,252,0.8), rgba(226,222,214,0.48));
+    pointer-events: none;
+    z-index: 24;
+  }
+
+  .s-face-back {
+    transform: rotateY(180deg) translateZ(0.15px);
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(125deg, #f4f2ec 0%, #ebe8e0 55%, #e2dfd5 100%);
+  }
+
+  .s-face-back-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8%;
+    opacity: 0.22;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-muted);
+  }
+
+  .s-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  /* ---------- BOTTOM CONTROL BAR ---------- */
+  .ctrl-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--ctrl-h);
+    padding: 0 14px;
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+  }
+
+  .ctrl-dock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    background: rgba(244,244,242,0.9);
+    border: 1px solid var(--rule);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 22px rgba(24,22,19,0.1);
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    width: 34px;
+    height: 30px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .ctrl-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .ctrl-status {
+    min-width: 176px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 0 6px;
+  }
+
+  @media (max-width: 480px) {
+    .ctrl-status { min-width: 128px; font-size: 0.6rem; }
+    .ctrl-btn { width: 32px; }
+  }
+
+  .drag-hint {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--ctrl-h) + 8px);
+    transform: translateX(-50%);
+    z-index: 45;
+    padding: 4px 11px;
+    background: rgba(36, 34, 31, 0.74);
+    color: rgba(245, 244, 240, 0.94);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    white-space: nowrap;
+  }
+
+  .drag-hint.hide {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+
+  /* ---------- INDEX DRAWER ---------- */
+  .drawer {
+    position: fixed;
+    top: var(--bar-h);
+    left: 12px;
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100dvh - var(--bar-h) - var(--ctrl-h) - 16px);
+    background: rgba(244,244,242,0.97);
+    border: 1px solid var(--rule-strong);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+    z-index: 80;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drawer.open { display: flex; }
+
+  .drawer-head {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .drawer-list {
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drawer-item {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 9px 10px;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: baseline;
+    gap: 8px;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+  }
+
+  .drawer-item:last-child { border-bottom: none; }
+  .drawer-item:hover, .drawer-item.active { background: var(--ink); color: var(--paper); }
+  .drawer-item .di-num { font-family: var(--font-serif); font-style: italic; font-size: 0.96rem; }
+  .drawer-item .di-pg { font-family: var(--font-mono); font-size: 0.6rem; opacity: 0.72; }
+
+  /* ---------- COVER DESIGN (TWO-ZONE EDITORIAL GRID) ---------- */
+  .cover-front {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 30.5% 69.5%;
+    background: var(--paper-cover);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .cf-header {
+    display: grid;
+    grid-template-columns: 27.5% 72.5%;
+    border-bottom: 1px solid var(--rule-strong);
+    min-height: 0;
+  }
+
+  .cf-meta {
+    border-right: 1px solid var(--rule);
+    padding: 6.5% 8% 5.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .cf-issue {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.7rem, 4.4vw, 3.0rem);
+    line-height: 0.88;
+    color: var(--ink);
+  }
+
+  .cf-sub {
+    font-family: var(--font-serif);
+    font-size: clamp(0.46rem, 1.05vw, 0.64rem);
+    line-height: 1.25;
+    margin-top: 4%;
+  }
+
+  .cf-details {
+    font-family: var(--font-serif);
+    font-size: clamp(0.38rem, 0.88vw, 0.52rem);
+    line-height: 1.28;
+    color: var(--ink-muted);
+    margin-top: 6%;
+  }
+
+  .cf-barcode { width: 88%; max-width: 92px; height: auto; display: block; margin-top: auto; }
+
+  .cf-brand { display: grid; grid-template-rows: 54% auto 1fr; min-height: 0; }
+
+  .cf-masthead {
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5.4vw, 3.7rem);
+    letter-spacing: 0.03em;
+    line-height: 0.92;
+  }
+
+  .cf-made {
+    font-family: var(--font-sans);
+    font-size: clamp(0.44rem, 0.82vw, 0.62rem);
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    padding: 2.2% 7% 0;
+  }
+
+  .cf-index {
+    display: flex;
+    align-items: center;
+    padding: 2% 7% 4%;
+    font-family: var(--font-serif);
+    font-size: clamp(0.44rem, 0.95vw, 0.63rem);
+    line-height: 1.3;
+    overflow: hidden;
+  }
+
+  .cf-hero {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #1f1c19;
+    overflow: hidden;
+  }
+
+  .cf-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.78) contrast(1.07) saturate(0.92);
+    pointer-events: none;
+  }
+
+  .cf-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(18,15,12,0.72) 0%, rgba(18,15,12,0.08) 38%, rgba(18,15,12,0.18) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .cf-hero-title {
+    position: absolute;
+    left: 6%; right: 6%; bottom: 6.5%;
+    z-index: 5;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(0.58rem, 1.35vw, 0.88rem);
+    letter-spacing: 0.27em;
+    text-transform: uppercase;
+    color: rgba(244,244,242,0.94);
+    line-height: 1.35;
+  }
+
+  body.mode-single .cf-issue { font-size: calc(var(--single-w) * 0.115); }
+  body.mode-single .cf-sub { font-size: calc(var(--single-w) * 0.023); }
+  body.mode-single .cf-details { font-size: calc(var(--single-w) * 0.019); }
+  body.mode-single .cf-masthead { font-size: calc(var(--single-w) * 0.14); }
+  body.mode-single .cf-made { font-size: calc(var(--single-w) * 0.02); }
+  body.mode-single .cf-index { font-size: calc(var(--single-w) * 0.023); }
+  body.mode-single .cf-hero-title { font-size: calc(var(--single-w) * 0.032); }
+
+  /* ---------- INTERIOR PAGES ---------- */
+  .pg {
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .pg-pad { padding: 6.5% 7% 5.5%; }
+  .pg-bleed { padding: 0; }
+
+  .pg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 2.2%;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .pg-foot {
+    margin-top: auto;
+    padding-top: 2.2%;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+
+  .plate {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #dfded9;
+    flex: 1;
+  }
+
+  .plate img, .plate-bleed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+  }
+
+  .plate-bleed {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #2b2926;
+    overflow: hidden;
+  }
+
+  .bleed-cap {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 5;
+    padding: 9% 7% 5.5%;
+    background: linear-gradient(to top, rgba(20,18,16,0.78) 0%, transparent 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    color: rgba(244,244,242,0.92);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cap {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    padding-top: 2.2%;
+    flex-shrink: 0;
+  }
+
+  .cap strong { color: var(--ink); font-weight: 500; }
+
+  .ed-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 2.8rem;
+    line-height: 0.88;
+    margin: 4% 0 2.5%;
+    flex-shrink: 0;
+  }
+
+  .ed-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 1.8%;
+    flex-shrink: 0;
+  }
+
+  .ed-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.16rem;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin-bottom: 3%;
+    flex-shrink: 0;
+  }
+
+  .ed-lead {
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    max-width: 34ch;
+    flex-shrink: 0;
+  }
+
+  .ed-note {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    line-height: 1.48;
+    flex-shrink: 0;
+  }
+
+  .ed-rule { width: 100%; height: 1px; background: var(--rule); margin: 4% 0; flex-shrink: 0; }
+
+  .ed-spec {
+    border-top: 1px solid var(--rule);
+    padding-top: 2.5%;
+    margin-top: 3%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    font-size: 0.64rem;
+    line-height: 1.38;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .ed-spec b {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .ed-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+  }
+
+  .ed-next:hover { text-decoration: underline; }
+
+  .spacer-sm { height: 3.5%; flex-shrink: 0; }
+  .spacer-md { height: 5%; flex-shrink: 0; }
+
+  @media (max-width: 1120px) {
+    .ed-num { font-size: 2.15rem; }
+    .ed-title { font-size: 0.98rem; }
+    .ed-lead { font-size: 0.82rem; }
+    .ed-note { font-size: 0.78rem; }
+    .ed-spec { font-size: 0.56rem; }
+    .pg-head, .pg-foot, .cap, .bleed-cap, .ed-kicker { font-size: 0.5rem; }
+  }
+
+  body.mode-single .ed-num { font-size: calc(var(--single-w) * 0.105); }
+  body.mode-single .ed-title { font-size: calc(var(--single-w) * 0.043); }
+  body.mode-single .ed-lead { font-size: calc(var(--single-w) * 0.036); }
+  body.mode-single .ed-note { font-size: calc(var(--single-w) * 0.034); }
+  body.mode-single .ed-spec { font-size: calc(var(--single-w) * 0.025); }
+  body.mode-single .ed-spec b { font-size: calc(var(--single-w) * 0.019); }
+  body.mode-single .pg-head,
+  body.mode-single .pg-foot,
+  body.mode-single .cap,
+  body.mode-single .bleed-cap,
+  body.mode-single .ed-kicker { font-size: calc(var(--single-w) * 0.02); }
+
+  /* ---------- SOMMAIRE ---------- */
+  .toc-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 2% 0;
+  }
+
+  .toc-row {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--rule);
+    padding: 2.4% 0;
+    display: grid;
+    grid-template-columns: 12% 1fr auto;
+    align-items: baseline;
+    gap: 8px;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .toc-row:last-child { border-bottom: 1px solid var(--rule); }
+  .toc-row:hover { opacity: 0.65; }
+  .toc-row .tr-n { font-family: var(--font-serif); font-style: italic; font-size: 1rem; }
+  .toc-row .tr-t { font-family: var(--font-sans); font-size: 0.74rem; font-weight: 500; }
+  .toc-row .tr-s { font-family: var(--font-sans); font-size: 0.58rem; color: var(--ink-muted); display: block; margin-top: 1px; }
+  .toc-row .tr-p { font-family: var(--font-mono); font-size: 0.52rem; color: var(--ink-soft); }
+
+  body.mode-single .toc-row .tr-n { font-size: calc(var(--single-w) * 0.04); }
+  body.mode-single .toc-row .tr-t { font-size: calc(var(--single-w) * 0.03); }
+  body.mode-single .toc-row .tr-s { font-size: calc(var(--single-w) * 0.022); }
+  body.mode-single .toc-row .tr-p { font-size: calc(var(--single-w) * 0.02); }
+
+  /* ---------- CREDITS ---------- */
+  .credits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 5% 0;
+  }
+
+  .credit-card { border-top: 1px solid var(--ink); padding-top: 8px; }
+  .credit-card .cc-i { font-family: var(--font-mono); font-size: 0.52rem; color: var(--ink-soft); letter-spacing: 0.1em; }
+  .credit-card .cc-name { font-family: var(--font-serif); font-size: 1.08rem; margin-top: 3px; }
+  .credit-card .cc-grp { font-family: var(--font-mono); font-size: 0.5rem; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  body.mode-single .credit-card .cc-name { font-size: calc(var(--single-w) * 0.04); }
+
+  /* ---------- VIDEO PAGES (VERTICAL 9:16 SHORTS) ---------- */
+  .vid-wrap {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 2.5% 0 2%;
+  }
+
+  .vid-frame {
+    position: relative;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    background: #171614;
+    border: 1px solid var(--rule-strong);
+    overflow: hidden;
+    flex-shrink: 1;
+  }
+
+  .vid-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #000;
+  }
+
+  .vid-poster {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #171614;
+    cursor: pointer;
+    display: block;
+    text-align: left;
+  }
+
+  .vid-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.74) contrast(1.06);
+    transition: transform 0.35s ease, filter 0.25s ease;
+    pointer-events: none;
+  }
+
+  .vid-poster:hover img {
+    transform: scale(1.03);
+    filter: brightness(0.84) contrast(1.06);
+  }
+
+  .vid-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(244,244,242,0.92);
+    border: 1px solid rgba(36,34,31,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.42);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .vid-poster:hover .vid-play {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #fff;
+  }
+
+  .vid-play::after {
+    content: "";
+    display: block;
+    margin-left: 4px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 17px;
+    border-color: transparent transparent transparent #24221f;
+  }
+
+  .vid-badge {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    background: rgba(20,18,16,0.78);
+    color: #f4f4f2;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vid-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .vid-title {
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+
+  .vid-sub {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .vid-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .vid-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    padding: 6px 8px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .vid-link:hover { background: var(--ink); color: var(--paper); }
+
+  .vid-link.subtle {
+    border-color: var(--rule-strong);
+    color: var(--ink-muted);
+  }
+
+  .vid-link.subtle:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .vid-hint {
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.35;
+    flex-shrink: 0;
+  }
+
+  body.mode-single .vid-title { font-size: calc(var(--single-w) * 0.035); }
+  body.mode-single .vid-sub,
+  body.mode-single .vid-link { font-size: calc(var(--single-w) * 0.019); }
+  body.mode-single .vid-hint { font-size: calc(var(--single-w) * 0.018); }
+
+  .vid-index-card {
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--rule);
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .vid-index-card:last-of-type { border-bottom: 1px solid var(--rule); }
+  .vid-index-card:hover { opacity: 0.7; }
+  .vid-index-card .vi-n { font-family: var(--font-serif); font-style: italic; font-size: 1.5rem; }
+  .vid-index-card .vi-t { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; line-height: 1.25; }
+  .vid-index-card .vi-s { font-family: var(--font-mono); font-size: 0.54rem; color: var(--ink-muted); letter-spacing: 0.06em; margin-top: 3px; text-transform: uppercase; }
+  .vid-index-card .vi-go { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ---------- BACK COVER ---------- */
+  .cover-back {
+    width: 100%;
+    height: 100%;
+    background: var(--paper-cover);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8% 8% 7%;
+    color: var(--ink);
+  }
+
+  .cb-mark {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 0;
+  }
+
+  .cb-center {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    max-width: 30ch;
+    color: var(--ink-muted);
+  }
+
+  .cb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .cb-btn {
+    appearance: none;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 9px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .cb-btn.ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* ---------- IMAGE LOADER BADGE ---------- */
+  .load-badge {
+    position: fixed;
+    left: 16px;
+    bottom: calc(var(--ctrl-h) + 12px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(244,244,242,0.94);
+    border: 1px solid var(--rule);
+    box-shadow: 0 6px 18px rgba(24,22,19,0.12);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    transition: opacity .6s ease, transform .6s ease;
+    pointer-events: none;
+  }
+
+  .load-badge.hide { opacity: 0; transform: translateY(6px); }
+  .load-mark { width: 14px; height: 14px; position: relative; flex: none; }
+  .load-mark i { position: absolute; width: 6px; height: 6px; background: #E64D01; animation: loadPulse 1.2s ease-in-out infinite; }
+  .load-mark i:nth-child(1) { left: 0; top: 0; }
+  .load-mark i:nth-child(2) { right: 0; top: 0; animation-delay: .15s; }
+  .load-mark i:nth-child(3) { left: 0; bottom: 0; animation-delay: .3s; }
+  .load-mark i:nth-child(4) { right: 0; bottom: 0; animation-delay: .45s; }
+  @keyframes loadPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .load-badge.is-done .load-mark i { animation: none; opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .load-mark i { animation: none; }
+  }
+</style>
 </head>
 <body class="mode-single">
 
-  <header class="topbar">
-    <div class="tb-group">
-      <button class="tb-btn" id="btnIndex" type="button" aria-label="Ouvrir le sommaire">Index</button>
-      <button class="tb-btn" id="btnVideos" type="button" aria-label="Aller aux vidéos">▶ Vidéos</button>
-      <div class="tb-brand">
-        <strong>FAB 3D</strong>
-        <span>N° 03 · Architecture</span>
-      </div>
+<header class="topbar">
+  <div class="tb-group">
+    <button class="tb-btn" id="btnIndex" type="button" aria-label="Ouvrir le sommaire">Index</button>
+    <button class="tb-btn" id="btnVideos" type="button" aria-label="Aller aux vidéos">▶ Vidéos</button>
+    <div class="tb-brand">
+      <strong>FAB 3D</strong>
+      <span>N° 03 · Architecture</span>
     </div>
-    <div class="tb-group">
-      <button class="tb-btn active" id="btnSun" type="button" title="Lumière : Soleil d'atelier" aria-label="Changer l'éclairage">☀</button>
-      <button class="tb-btn" id="btnMode" type="button" title="Basculer entre page simple et double page">Mode 2P</button>
-      <button class="tb-btn" id="btnFs" type="button" title="Plein écran" aria-label="Plein écran">⛶</button>
-    </div>
-  </header>
-
-  <aside class="drawer" id="drawer" aria-label="Sommaire">
-    <div class="drawer-head">
-      <span>Sommaire · 7 Chap. + Vidéos</span>
-      <button class="tb-btn" id="btnCloseDrawer" type="button" aria-label="Fermer le sommaire" style="padding:2px 6px;">×</button>
-    </div>
-    <div class="drawer-list" id="drawerList"></div>
-  </aside>
-
-  <main class="stage" id="stage">
-    <!-- MOBILE / PORTRAIT 3D SINGLE-PAGE BOOK (HARDCOVER + 12-STRIP ROLLING PAPER) -->
-    <section class="single-viewport" id="singleViewport" aria-live="polite">
-      <div class="single-book" id="singleBook">
-        <div class="single-shadow" id="singleShadow"></div>
-        <div class="single-stack" id="singleStack">
-          <div class="stack-edge edge-fore"></div>
-          <div class="stack-edge edge-bottom"></div>
-          <div class="stack-edge edge-spine"></div>
-        </div>
-        <div class="s-under" id="sUnder">
-          <div class="s-content" id="sUnderContent"></div>
-          <div class="paper-grain"></div>
-          <div class="paper-light" id="sUnderLight"></div>
-          <div class="paper-cast" id="sUnderCast"></div>
-        </div>
-        <!-- Rigid hardcover turner for front/back cover in single mode -->
-        <div class="s-leaf" id="sLeaf">
-          <div class="s-face-front" id="sFront">
-            <div class="s-content" id="sFrontContent"></div>
-            <div class="paper-grain"></div>
-            <div class="paper-light" id="sFrontLight"></div>
-            <div class="corner-hint" id="sCornerHint"></div>
-          </div>
-          <div class="s-face-back" id="sBack">
-            <div class="s-face-back-inner">
-              <span>FAB 3D · N° 03</span>
-              <span style="align-self:flex-end;">IMPRESSION 3D · ARCHITECTURE</span>
-            </div>
-            <div class="paper-grain"></div>
-            <div class="paper-light" id="sBackLight"></div>
-          </div>
-          <div class="hc-edge hc-fore"></div>
-          <div class="hc-edge hc-top"></div>
-          <div class="hc-edge hc-bottom"></div>
-        </div>
-        <!-- 12-Strip Curved Paper Mesh for flexible inner sheets in single mode -->
-        <div class="s-curl-host" id="sCurlHost"></div>
-      </div>
-    </section>
-
-    <!-- DESKTOP / LANDSCAPE 3D TWO-PAGE HARDCOVER BOOK -->
-    <section class="book-viewport" id="bookViewport">
-      <div class="book" id="book">
-        <div class="book-shadow" id="bookShadow"></div>
-        <div class="book-contact-shadow" id="bookContactShadow"></div>
-        <div class="book-spine" id="bookSpine"><span>FAB 3D · N° 03 · IMPRESSION 3D ARCHITECTURE</span></div>
-        <div class="paper-stack stack-left" id="stackLeft">
-          <div class="stack-edge edge-fore"></div>
-          <div class="stack-edge edge-bottom"></div>
-          <div class="stack-edge edge-top"></div>
-        </div>
-        <div class="paper-stack stack-right" id="stackRight">
-          <div class="stack-edge edge-fore"></div>
-          <div class="stack-edge edge-bottom"></div>
-          <div class="stack-edge edge-top"></div>
-        </div>
-        <div class="spine-gutter" id="spineGutter"></div>
-        <div class="curl-pool" id="curlPool"></div>
-      </div>
-    </section>
-  </main>
-
-  <div class="drag-hint" id="dragHint">Glissez un coin de page pour la dérouler en 3D</div>
-
-  <div class="load-badge" id="loadBadge" role="status" aria-live="polite">
-    <span class="load-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span id="loadTxt">Chargement…</span>
   </div>
+  <div class="tb-group">
+    <button class="tb-btn active" id="btnSun" type="button" title="Lumière du soleil : Soleil / Atelier / Mat" aria-label="Changer l'éclairage du soleil">☀</button>
+    <button class="tb-btn" id="btnMode" type="button" title="Basculer entre page simple et double page">Mode 2P</button>
+    <button class="tb-btn" id="btnFs" type="button" title="Plein écran" aria-label="Plein écran">⛶</button>
+  </div>
+</header>
 
-  <footer class="ctrl-bar">
-    <div class="ctrl-dock">
-      <button class="ctrl-btn" id="btnFirst" type="button" aria-label="Première page">|&lt;</button>
-      <button class="ctrl-btn" id="btnPrev" type="button" aria-label="Page précédente">&lt;</button>
-      <div class="ctrl-status" id="statusTxt">Couverture</div>
-      <button class="ctrl-btn" id="btnNext" type="button" aria-label="Page suivante">&gt;</button>
-      <button class="ctrl-btn" id="btnLast" type="button" aria-label="Dernière page">&gt;|</button>
+<aside class="drawer" id="drawer" aria-label="Sommaire">
+  <div class="drawer-head">
+    <span>Sommaire · 7 Chap. + Vidéos</span>
+    <button class="tb-btn" id="btnCloseDrawer" type="button" aria-label="Fermer le sommaire" style="padding:2px 6px;">×</button>
+  </div>
+  <div class="drawer-list" id="drawerList"></div>
+</aside>
+
+<main class="stage" id="stage">
+  <!-- PHONE / PORTRAIT TRUE 3D SINGLE-PAGE BOOK (OPTIMIZED 3-LAYER ENGINE) -->
+  <section class="single-viewport" id="singleViewport" aria-live="polite">
+    <div class="single-book" id="singleBook">
+      <div class="single-shadow" id="singleShadow"></div>
+      <div class="single-stack" id="singleStack">
+        <div class="stack-edge edge-fore"></div>
+        <div class="stack-edge edge-bottom"></div>
+        <div class="stack-edge edge-spine"></div>
+      </div>
+      <div class="s-under" id="sUnder">
+        <div class="s-content" id="sUnderContent"></div>
+        <div class="paper-grain"></div>
+        <div class="paper-light" id="sUnderLight"></div>
+        <div class="paper-cast" id="sUnderCast"></div>
+      </div>
+      <div class="s-leaf" id="sLeaf">
+        <div class="s-face-front" id="sFront">
+          <div class="s-content" id="sFrontContent"></div>
+          <div class="paper-grain"></div>
+          <div class="paper-light" id="sFrontLight"></div>
+          <div class="corner-hint" id="sCornerHint"></div>
+        </div>
+        <div class="s-face-back" id="sBack">
+          <div class="s-face-back-inner">
+            <span>FAB 3D · N° 03</span>
+            <span style="align-self:flex-end;">IMPRESSION 3D · ARCHITECTURE</span>
+          </div>
+          <div class="paper-grain"></div>
+          <div class="paper-light" id="sBackLight"></div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Modular Deferred Scripts (parallel download, works on GitHub Pages AND local file://) -->
-  <script defer src="js/config.js"></script>
-  <script defer src="js/data/chapters.js"></script>
-  <script defer src="js/data/videos.js"></script>
-  <script defer src="js/engine/textures.js"></script>
-  <script defer src="js/engine/lighting.js"></script>
-  <script defer src="js/engine/curved-paper.js"></script>
-  <script defer src="js/ui/page-builder.js"></script>
-  <script defer src="js/engine/book-spread.js"></script>
-  <script defer src="js/engine/book-single.js"></script>
-  <script defer src="js/ui/controls.js"></script>
-  <script defer src="js/ui/preloader.js"></script>
-  <script defer src="js/main.js"></script>
+  <!-- DESKTOP / LANDSCAPE TRUE 3D TWO-PAGE BOOK -->
+  <section class="book-viewport" id="bookViewport">
+    <div class="book" id="book">
+      <div class="book-shadow" id="bookShadow"></div>
+      <div class="book-contact-shadow" id="bookContactShadow"></div>
+      <div class="book-spine" id="bookSpine"><span>FAB 3D · N° 03 · ARCHITECTURE</span></div>
+      <div class="paper-stack stack-left" id="stackLeft">
+        <div class="stack-edge edge-fore"></div>
+        <div class="stack-edge edge-bottom"></div>
+        <div class="stack-edge edge-top"></div>
+      </div>
+      <div class="paper-stack stack-right" id="stackRight">
+        <div class="stack-edge edge-fore"></div>
+        <div class="stack-edge edge-bottom"></div>
+        <div class="stack-edge edge-top"></div>
+      </div>
+      <div class="spine-gutter" id="spineGutter"></div>
+    </div>
+  </section>
+</main>
+
+<div class="drag-hint" id="dragHint">Glissez une page pour la tourner en 3D</div>
+
+<div class="load-badge" id="loadBadge" role="status" aria-live="polite">
+  <span class="load-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="loadTxt">Chargement des images…</span>
+</div>
+
+<footer class="ctrl-bar">
+  <div class="ctrl-dock">
+    <button class="ctrl-btn" id="btnFirst" type="button" aria-label="Première page">|&lt;</button>
+    <button class="ctrl-btn" id="btnPrev" type="button" aria-label="Page précédente">&lt;</button>
+    <div class="ctrl-status" id="statusTxt">Couverture</div>
+    <button class="ctrl-btn" id="btnNext" type="button" aria-label="Page suivante">&gt;</button>
+    <button class="ctrl-btn" id="btnLast" type="button" aria-label="Dernière page">&gt;|</button>
+  </div>
+</footer>
+
+<script>
+const TEAM = [
+  "Fares Kahri",
+  "Eya Benzaied",
+  "Islem Ben Bettaieb"
+];
+const GROUP = "3ème · Groupe 2";
+const MADE_WITH = "Fares Kahri, Islem Ben Bettaieb and Eya Benzaied";
+
+const COVER_IMG = "https://3dprinting.com/wp-content/uploads/3d-printed-neva-home-local-stone-1.webp";
+const COVER_FALLBACK = "https://static-2026.dezeen.com/uploads/2021/04/tecla-3d-printed-home-mario-cucinella-architects_dezeen_2364_hero_7.jpg";
+
+// Detect whether the file is opened locally (file:// or null origin) where YouTube rejects embeds with Error 153
+const IS_LOCAL_FILE = (
+  window.location.protocol === "file:" ||
+  !window.location.origin ||
+  window.location.origin === "null"
+);
+
+// Final YouTube Shorts spread (paired side by side at the end of the edition)
+const VIDEOS = [
+  {
+    num: "01",
+    id: "fOgLIU-Y9j8",
+    url: "https://www.youtube.com/shorts/fOgLIU-Y9j8",
+    title: "Building A Modern Home With 3D Concrete Printing",
+    channel: "NEXORA FUTURE।",
+    duration: "0:11",
+    tag: "3DCP CHANTIER"
+  },
+  {
+    num: "02",
+    id: "wjA6-MNeWO0",
+    url: "https://www.youtube.com/shorts/wjA6-MNeWO0",
+    title: "Elevate your architectural 3D models with Co Print!",
+    channel: "Co Print 3D",
+    duration: "0:24",
+    tag: "MAQUETTE 3D COULEUR"
+  }
+];
+
+// 7 Chapters x 4 Double-Page Spreads = 28 Spreads (56 pages, 56 distinct photos)
+const CHAPTERS = [
+  {
+    num: 1,
+    short: "Résumé",
+    title: "Résumé & Introduction",
+    kicker: "Chapitre 01",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Ajout de matière",
+        text: "La fabrication additive construit par ajout successif plutôt que par enlèvement. Elle transforme la matérialité et la faisabilité géométrique.",
+        lImg: "https://mamou-mani.com/wp-content/uploads/2023/06/Altostrata-thumbnail-scaled.jpg",
+        lFb: "https://parametric-architecture.com/wp-content/uploads/2026/11/stellar-pavilion-04-scaled.webp",
+        lCap: "Altostrata — Pavillon imprimé en 3D",
+        rImg: "https://cdn.mos.cms.futurecdn.net/working-wonders-SMzc4QrDAgWmch3wngdj8c.jpg",
+        rFb: "https://www.studiomatrx.org/students/design5/presentation-and-models/photos/hero.jpg",
+        rCap: "Studio d’architecture contemporain"
+      },
+      {
+        layout: "process",
+        subtitle: "Nouveaux matériaux",
+        text: "Un axe majeur du module Nouveaux matériaux et technologies : relier la géométrie numérique directement à la fabrication.",
+        lImg: "https://designfortomorrow.co/wp-content/uploads/2026/06/Stephan_Holzinger_Monograph_Design_For_Tomorrow_Live_Moments_Moments_of_Life_Custom_Publishing_Manila_Branding_Identity_Book_Design_Art_Direction00009.png",
+        lFb: "https://www.studiomatrx.org/students/design5/presentation-and-models/photos/hero.jpg",
+        lCap: "Édition monographique & recherche",
+        rImg: "https://parametric-architecture.com/wp-content/uploads/2026/11/stellar-pavilion-04-scaled.webp",
+        rFb: "https://parametric-architecture.com/wp-content/uploads/2026/11/Herzog-de-Meuron-04.webp",
+        rCap: "Canopée paramétrique en bois"
+      },
+      {
+        layout: "detail",
+        subtitle: "Principe d’hybridation",
+        text: "En architecture, l’enjeu n’est pas de remplacer le traditionnel, mais d’hybrider les filières.",
+        spec: [["Principe", "Ajout couche par couche"], ["Approche", "Complémentarité industrielle"]],
+        lImg: "https://parametric-architecture.com/wp-content/uploads/2026/11/Herzog-de-Meuron-04.webp",
+        lFb: "https://mamou-mani.com/wp-content/uploads/2023/06/Altostrata-thumbnail-scaled.jpg",
+        lCap: "Structure contemporaine et lumière zénithale",
+        rImg: "https://media.materialdistrict.com/wp-content/uploads/2019/07/3d-printed-concrete-columns-materialdistrict-1.jpg",
+        rFb: "https://cobod.com/wp-content/uploads/2024/02/instagram-post-2174-1461x1080.jpg?width=0",
+        rCap: "Colonnes en béton nervuré"
+      },
+      {
+        layout: "case",
+        subtitle: "Périmètre d’étude",
+        text: "Maquettes de précision, enveloppes paramétriques, nœuds optimisés, mobilier sur mesure et matières biosourcées ou recyclées.",
+        lImg: "https://cdn.prod.website-files.com/69c518191056258f1a2854ea/69c518191056258f1a28574f_MEAN_Deciduous_%C2%A9NAARO_01_Easy-Resize.com.webp",
+        lFb: "https://3dprinting.com/wp-content/uploads/3d-printed-neva-home-local-stone-1.webp",
+        lCap: "Pavillon Deciduous, Dubaï",
+        rImg: "https://www.3dwasp.com/wp-content/uploads/2019/04/WASP_Andrea-Salvatori_3D-printed-clay_art_photo3.jpg",
+        rFb: "https://m.itsnicethat.com/original_images/tecla_house_Mario_Cucinella_Architects_WASP_iago_corazza_architecture_it_gbyFfP5.jpg?class=w1080",
+        rCap: "Recherche formelle céramique"
+      }
+    ]
+  },
+  {
+    num: 2,
+    short: "Chaîne numérique",
+    title: "Principes & chaîne numérique",
+    kicker: "Chapitre 02",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Modélisation CAO / BIM",
+        text: "Conception sur AutoCAD, Rhino/Grasshopper, SketchUp, Revit ou 3ds Max en intégrant épaisseurs et tolérances dès l’amont.",
+        lImg: "https://paacademy.com/storage/media/grasshopper3d-data-structures-design-automation-aditya-jain-work-33.webp",
+        lFb: "https://www.studiomatrx.org/students/computational-parametric-design/modelling-in-rhino/hero.jpg",
+        lCap: "Définition paramétrique Grasshopper",
+        rImg: "https://www.studiomatrx.org/students/computational-parametric-design/modelling-in-rhino/hero.jpg",
+        rFb: "https://paacademy.com/storage/media/grasshopper3d-data-structures-design-automation-aditya-jain-work-33.webp",
+        rCap: "Modélisation surfacique Rhino"
+      },
+      {
+        layout: "process",
+        subtitle: "Slicing & G-code",
+        text: "Export STL, 3MF ou OBJ, découpage en tranches horizontales puis génération du G-code ou des trajectoires robotiques.",
+        lImg: "https://help.prusa3d.com/wp-content/uploads/2021/01/gcode_viewer-1536x1011.jpg",
+        lFb: "https://plan7architect.com/wp-content/uploads/2026/11/3d-printed-house-model-from-plan7architect-stl-export.png",
+        lCap: "Aperçu des trajectoires G-code",
+        rImg: "https://cdn.sanity.io/images/rog08jar/production/fa2af7cc5be76b61ec6d1340b6c956fc2a2aeb2d-1010x638.jpg",
+        rFb: "https://www.studiomatrx.org/students/computational-parametric-design/modelling-in-rhino/hero.jpg",
+        rCap: "Jumeau numérique & BIM"
+      },
+      {
+        layout: "detail",
+        subtitle: "Post-traitement",
+        text: "Retrait des supports, lavage, polymérisation UV, frittage secondaire, traitement thermique, usinage, ponçage ou revêtement.",
+        spec: [["Fabrication", "Dépôt, fusion ou frittage"], ["Finition", "UV, recuit, usinage"]],
+        lImg: "https://www.dreambot3d.com/wp-content/uploads/2021/06/UV-Curing-Chamber-CL-100.png",
+        lFb: "https://www.indus3design.com/wp-content/uploads/2026/08/i3d-tech-sla.jpg",
+        lCap: "Chambre de polymérisation UV",
+        rImg: "https://plan7architect.com/wp-content/uploads/2026/11/3d-printed-house-model-from-plan7architect-stl-export.png",
+        rFb: "https://tacit-knowledge-architecture.com/wp-content/uploads/2023/05/IMG_7951-1024x683.jpg",
+        rCap: "Export STL pour maquette"
+      },
+      {
+        layout: "case",
+        subtitle: "Anisotropie inter-couches",
+        text: "L’adhérence entre strates est souvent plus faible que dans le plan. L’orientation d’impression devient une variable de calcul.",
+        lImg: "https://abc3d.ca/wp-content/uploads/2025/11/3d-printing-conductive-filament-layers-mac.webp",
+        lFb: "https://media.materialdistrict.com/wp-content/uploads/2019/07/3d-printed-concrete-columns-materialdistrict-1.jpg",
+        lCap: "Macro — strates de dépôt filament",
+        rImg: "https://tacit-knowledge-architecture.com/wp-content/uploads/2023/05/IMG_7951-1024x683.jpg",
+        rFb: "https://www.3dwasp.com/wp-content/uploads/2019/04/WASP_Andrea-Salvatori_3D-printed-clay_art_photo3.jpg",
+        rCap: "Maquette en argile stratifiée"
+      }
+    ]
+  },
+  {
+    num: 3,
+    short: "Classification ISO/ASTM",
+    title: "Technologies & matériaux associés",
+    kicker: "Chapitre 03",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Extrusion & Cuve UV",
+        text: "FDM / FFF et bras LFAM extrudent des thermoplastiques ; SLA, DLP et MSLA réticulent des résines liquides aux UV.",
+        lImg: "https://additiveplus.com/wp-content/uploads/caracol-heron-am-robot-hero.webp",
+        lFb: "https://ceadgroup.com/wp-content/uploads/2025/09/Copy-of-RFL_Robot_2-scaled.jpg",
+        lCap: "Extrusion grand format LFAM",
+        rImg: "https://www.indus3design.com/wp-content/uploads/2026/08/i3d-tech-sla.jpg",
+        rFb: "https://www.dreambot3d.com/wp-content/uploads/2021/06/UV-Curing-Chamber-CL-100.png",
+        rCap: "Cuve UV — stéréolithographie SLA"
+      },
+      {
+        layout: "process",
+        subtitle: "Lit de poudre (PBF)",
+        text: "SLS (PA11, PA12, TPU), DMLS/SLM et EBM (titane, aluminium, inox). La poudre non fondue soutient naturellement la géométrie.",
+        lImg: "https://www.beamler.com/wp-content/uploads/2019/03/DMLS-process-40-0972-lr-1024x683.jpg",
+        lFb: "https://www.3dnatives.com/en/wp-content/uploads/sites/2/LPBF_cover-1280x720.jpg",
+        lCap: "Fusion laser métal (DMLS / SLM)",
+        rImg: "https://www.3dmag.com/wp-content/uploads/sls-vs-mjf-feature-mvap7j1v.webp",
+        rFb: "https://www.3dnatives.com/en/wp-content/uploads/sites/2/LPBF_cover-1280x720.jpg",
+        rCap: "Lit de poudre polymère SLS"
+      },
+      {
+        layout: "detail",
+        subtitle: "Liant & Énergie dirigée",
+        text: "Le Binder Jetting lie sable, plâtre ou céramique ; le DED / WAAM fond fil ou poudre par arc ou laser sur robot 6 axes.",
+        spec: [["Binder Jetting", "Porosité & frittage"], ["WAAM / DED", "Surface brute, reprise"]],
+        lImg: "https://www.3dmag.com/wp-content/uploads/sand-3d-printing-feature-mtgz8q4b.webp",
+        lFb: "https://michael-hansmeyer.com/images/digital-grotesque-II/digital-grotesque-II-22-m.jpg",
+        lCap: "Moule sable par Binder Jetting",
+        rImg: "https://eu-west-2.graphassets.com/cmige2og002n108l94que0qtl/cmset3gtz1hh807mnwjgzrcep",
+        rFb: "https://www.arup.com/globalassets/images/projects/m/mx3d-bridge/mx3d-bridge-header.jpg?width=1840&height=1035&quality=80",
+        rCap: "Fabrication robotisée WAAM"
+      },
+      {
+        layout: "case",
+        subtitle: "PolyJet, UAM & 3DCP",
+        text: "Gouttelettes UV (PolyJet), stratification (UAM/LOM) et extrusion béton, géopolymère ou terre crue par portique ou robot.",
+        lImg: "https://substackcdn.com/image/fetch/$s_!bvgM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F3b5936b0-99e1-4950-a552-403b9972efcc_770x529.png",
+        lFb: "https://cobod.com/wp-content/uploads/2024/02/instagram-post-2174-1461x1080.jpg?width=0",
+        lCap: "Portique 3DCP béton sur chantier",
+        rImg: "https://www.dot3dfactory.com/cdn/shop/articles/multi-color_3d_print_models.webp?v=1715156933&width=1500",
+        rFb: "https://www.totalmateria.com/images/Articles/N_Fig497_1.jpg",
+        rCap: "Multi-matière PolyJet"
+      }
+    ]
+  },
+  {
+    num: 4,
+    short: "Matériaux innovants",
+    title: "Critères de sélection en ingénierie",
+    kicker: "Chapitre 04",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Biosourcés & recyclés",
+        text: "Idéals pour maquettes et éléments non porteurs. Fléchissement thermique et tenue au feu restent à vérifier en intérieur.",
+        lImg: "https://www.filamentive.com/wp-content/uploads/2025/06/Hemp-PLA.jpg",
+        lFb: "https://urbannext.net/wp-content/uploads/2017/11/4_Print-Your-City_The-New-Raw.jpg",
+        lCap: "Filament PLA biosourcé au chanvre",
+        rImg: "https://urbannext.net/wp-content/uploads/2017/11/4_Print-Your-City_The-New-Raw.jpg",
+        rFb: "https://archipreneur.com/wp-content/uploads/2019/12/Fluid-Morphology-1.jpg",
+        rCap: "Mobilier urbain plastique recyclé"
+      },
+      {
+        layout: "process",
+        subtitle: "Composites chargés",
+        text: "Fibres courtes ou continues (carbone, verre, bois) : rigidité accrue, buses renforcées obligatoires et recyclabilité à étudier.",
+        lImg: "https://media.materialdistrict.com/wp-content/uploads/2023/08/sustainable-structures-made-of-3d-printed-wood-materialdistrict-3.jpeg",
+        lFb: "https://archipreneur.com/wp-content/uploads/2019/12/Fluid-Morphology-1.jpg",
+        lCap: "Composite bois imprimé en 3D",
+        rImg: "https://images.adsttc.com/media/images/630a/3f9d/a479/c239/5dfb/1ee6/large_jpg/mushroom-mycelium-bricks-and-water-purifying-tiles-10-innovative-and-sustainable-building-materials_1.jpg?1661616035",
+        rFb: "https://www.filamentive.com/wp-content/uploads/2025/06/Hemp-PLA.jpg",
+        rCap: "Biomatériau mycélium en architecture"
+      },
+      {
+        layout: "detail",
+        subtitle: "Terre crue & argile",
+        text: "Inertie thermique et sobriété carbone, sous réserve de maîtriser le retrait au séchage, la fissuration et l’humidité.",
+        spec: [["Atout", "Faible empreinte carbone"], ["Vigilance", "Retrait & protection eau"]],
+        lImg: "https://m.itsnicethat.com/original_images/tecla_house_Mario_Cucinella_Architects_WASP_iago_corazza_architecture_it_gbyFfP5.jpg?class=w1080",
+        lFb: "https://static-2026.dezeen.com/uploads/2021/04/tecla-3d-printed-home-mario-cucinella-architects_dezeen_2364_hero_7.jpg",
+        lCap: "Intérieur terre crue — projet TECLA",
+        rImg: "https://archello.s3.eu-central-1.amazonaws.com/images/2023/10/20/5-TECLA---Iago-Corazza-externalday-view-low.1697797009.8237.jpg",
+        rFb: "https://static-2026.dezeen.com/uploads/2021/04/tecla-3d-printed-home-mario-cucinella-architects_dezeen_2364_hero_7.jpg",
+        rCap: "Enveloppe argile locale, Italie"
+      },
+      {
+        layout: "case",
+        subtitle: "Bétons 3DCP & métaux",
+        text: "Compromis pompabilité / green strength pour le béton ; métaux réservés au fort ratio résistance/masse avec contrôle non destructif.",
+        lImg: "https://paacademy.com/storage/media/ICON-3d-printed-wall.webp",
+        lFb: "https://cobod.com/wp-content/uploads/2024/02/instagram-post-2174-1461x1080.jpg?width=0",
+        lCap: "Paroi béton imprimée (ICON)",
+        rImg: "https://assets-eu-01.kc-usercontent.com/8ff24b0e-57a3-0157-62d1-fa4ac9734eb5/3bc19ea0-6647-414c-8509-616df95f1c84/hm-3d-printed-titanium-aerospace-part-screen.jpg?w=1200&q=90&lossless=true&auto=format",
+        rFb: "https://www.knippershelbig.com/xml-import-b/current/P603_projectsPictures/bin/151588-picture.jpg",
+        rCap: "Pièce titane optimisée"
+      }
+    ]
+  },
+  {
+    num: 5,
+    short: "Architecture & Intérieur",
+    title: "Apports & usages spatiaux",
+    kicker: "Chapitre 05",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Enveloppes & façades",
+        text: "Brise-soleil ajourés ou nervurés pour ombrage et acoustique. Exigent des calculs de vent, dilatation thermique et ancrages certifiés.",
+        lImg: "https://cdn.prod.website-files.com/663de072aed25872de06c783/6798fa21339ebad652d04625_3d-concrete-printed-facade.webp",
+        lFb: "https://cobod.com/wp-content/uploads/2024/02/instagram-post-2174-1461x1080.jpg?width=0",
+        lCap: "Façade béton imprimée à reliefs",
+        rImg: "https://archipreneur.com/wp-content/uploads/2019/12/Fluid-Morphology-1.jpg",
+        rFb: "https://www.3dwasp.com/wp-content/uploads/2025/05/ceramic-3d-printed-facades.jpg",
+        rCap: "Enveloppe modulaire translucide"
+      },
+      {
+        layout: "process",
+        subtitle: "Structure & préfabrication",
+        text: "Nœuds optimisés le long des contraintes, coffrages perdus et ouvrages iconiques comme la passerelle MX3D ou le pont Striatus.",
+        lImg: "https://www.arup.com/globalassets/images/projects/m/mx3d-bridge/mx3d-bridge-header.jpg?width=1840&height=1035&quality=80",
+        lFb: "https://static-2026.dezeen.com/uploads/2021/07/zaha-hadid-architectus-striatus-3d-concrete-bridge_dezeen_sq.jpg",
+        lCap: "Pont métallique MX3D, Amsterdam",
+        rImg: "https://static-2026.dezeen.com/uploads/2021/07/zaha-hadid-architectus-striatus-3d-concrete-bridge_dezeen_sq.jpg",
+        rFb: "https://www.arup.com/globalassets/images/projects/m/mx3d-bridge/mx3d-bridge-header.jpg?width=1840&height=1035&quality=80",
+        rCap: "Pont béton non armé Striatus"
+      },
+      {
+        layout: "detail",
+        subtitle: "Mobilier & filtres",
+        text: "Assises ergonomiques en grand format, cloisons, moucharabiehs et panneaux acoustiques combinant porosité et rythme.",
+        spec: [["Mobilier", "Polymères recyclés"], ["Cloisons", "Acoustique & filtration"]],
+        lImg: "https://cdn.prod.website-files.com/69c518191056258f1a2854ea/6abad3d98d08b7f0aac405d2_69c518191056258f1a285820_P20-P-20-0-ph1200.webp",
+        lFb: "https://aridditive.com/wp-content/uploads/2025/09/banc-formart-aridditive.webp",
+        lCap: "Chaise robotisée Mawj (MEAN*)",
+        rImg: "https://aridditive.com/wp-content/uploads/2025/09/banc-formart-aridditive.webp",
+        rFb: "https://urbannext.net/wp-content/uploads/2017/11/4_Print-Your-City_The-New-Raw.jpg",
+        rCap: "Banc sculptural béton imprimé"
+      },
+      {
+        layout: "case",
+        subtitle: "Lumière & revêtements",
+        text: "Diffuseurs sculptant la lumière par épaisseur variable, et dalles murales en relief révélées par éclairage rasant.",
+        lImg: "https://images.adsttc.com/media/images/599f/2604/b22e/3830/7d00/0086/medium_jpg/170817_CCP_09.jpg?1503602168",
+        lFb: "https://www.3dwasp.com/wp-content/uploads/2025/05/ceramic-3d-printed-facades.jpg",
+        lCap: "Paroi céramique robotisée",
+        rImg: "https://www.3dwasp.com/wp-content/uploads/2025/05/ceramic-3d-printed-facades.jpg",
+        rFb: "https://images.adsttc.com/media/images/599f/2604/b22e/3830/7d00/0086/medium_jpg/170817_CCP_09.jpg?1503602168",
+        rCap: "Carreaux de façade en terre cuite"
+      }
+    ]
+  },
+  {
+    num: 6,
+    short: "Limites, normes & ACV",
+    title: "Analyse critique & hybridation",
+    kicker: "Chapitre 06",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Cadre normatif",
+        text: "La certification d’éléments porteurs imprimés progresse moins vite que le béton coffré. Essais de charge et traçabilité sont décisifs.",
+        lImg: "https://miro.medium.com/v2/resize:fit:1400/0*_0CXAWQpte4su7id.jpg",
+        lFb: "https://cobod.com/wp-content/uploads/2024/02/instagram-post-2174-1461x1080.jpg?width=0",
+        lCap: "Contrôle structurel sur chantier 3DCP",
+        rImg: "https://www.bft-international.com/imgs/1/6/4/5/3/1/6/d557b933021b223e.jpeg",
+        rFb: "https://www.arup.com/globalassets/images/projects/m/mx3d-bridge/mx3d-bridge-header.jpg?width=1840&height=1035&quality=80",
+        rCap: "Armature robotisée Mesh Mould"
+      },
+      {
+        layout: "process",
+        subtitle: "Analyse du cycle de vie",
+        text: "Le bilan dépend de l’énergie de fusion/séchage, du transport, de la durabilité et de la séparation des matériaux au démontage.",
+        lImg: "https://www.frontiersin.org/files/Articles/1398918/xml-images/frsus-05-1398918-g0001.webp",
+        lFb: "https://www.3dwasp.com/wp-content/uploads/2026/09/3d_printed_coral_reefs_ph_rrreefs.webp",
+        lCap: "Circularité & recyclage du béton",
+        rImg: "https://www.3dwasp.com/wp-content/uploads/2026/09/3d_printed_coral_reefs_ph_rrreefs.webp",
+        rFb: "https://www.3dwasp.com/wp-content/uploads/2025/05/ceramic-3d-printed-facades.jpg",
+        rCap: "Récif corallien modulaire (RRReefs)"
+      },
+      {
+        layout: "detail",
+        subtitle: "Économie d’échelle",
+        text: "Très compétitive pour la pièce unique, la série courte et la forme complexe ; moins adaptée aux grandes séries homogènes.",
+        spec: [["Gagnant", "Unique / série courte"], ["Limite", "Grande série standard"]],
+        lImg: "https://static-2026.dezeen.com/uploads/2018/08/eth-zurich-concrete-slab-3d-sand-printed-formwork-technology_dezeen_2364_sq-1.jpg",
+        lFb: "https://static-2026.dezeen.com/uploads/2024/10/cadenza-staircase_eth_zurich_architecture_dezeen_2364_sq.jpg",
+        lCap: "Dalle allégée par coffrage sable",
+        rImg: "https://static-2026.dezeen.com/uploads/2024/10/cadenza-staircase_eth_zurich_architecture_dezeen_2364_sq.jpg",
+        rFb: "https://static-2026.dezeen.com/uploads/2018/08/eth-zurich-concrete-slab-3d-sand-printed-formwork-technology_dezeen_2364_sq-1.jpg",
+        rCap: "Escalier béton Cadenza (ETH Zurich)"
+      },
+      {
+        layout: "case",
+        subtitle: "Approche hybride",
+        text: "Associer impression 3D (géométrie fonctionnelle) et filières conventionnelles (armatures, vitrages, quincaillerie) pour sécurité et coût maîtrisés.",
+        lImg: "https://www.voxelmatters.com/wp-content/uploads/2019/12/Connector_FullAssembly_MX3D.jpg",
+        lFb: "https://www.knippershelbig.com/xml-import-b/current/P603_projectsPictures/bin/151588-picture.jpg",
+        lCap: "Assemblage hybride bois / métal 3D",
+        rImg: "https://www.knippershelbig.com/xml-import-b/current/P603_projectsPictures/bin/151588-picture.jpg",
+        rFb: "https://www.voxelmatters.com/wp-content/uploads/2019/12/Connector_FullAssembly_MX3D.jpg",
+        rCap: "Nœud acier imprimé pour façade"
+      }
+    ]
+  },
+  {
+    num: 7,
+    short: "Structure d’exposé",
+    title: "Méthodologie académique",
+    kicker: "Chapitre 07",
+    spreads: [
+      {
+        layout: "opening",
+        subtitle: "Étapes 01 & 02",
+        text: "Introduction et chaîne numérique (CAO → slicing → post-traitement), puis cartographie synthétique des 7 familles ISO/ASTM + 3DCP.",
+        lImg: "https://www.studiomatrx.org/students/design5/presentation-and-models/photos/hero.jpg",
+        lFb: "https://cdn.mos.cms.futurecdn.net/working-wonders-SMzc4QrDAgWmch3wngdj8c.jpg",
+        lCap: "Table d’atelier & maquettes d’exposé",
+        rImg: "https://www.3dnatives.com/en/wp-content/uploads/sites/2/LPBF_cover-1280x720.jpg",
+        rFb: "https://www.beamler.com/wp-content/uploads/2019/03/DMLS-process-40-0972-lr-1024x683.jpg",
+        rCap: "Procédé laser LPBF"
+      },
+      {
+        layout: "process",
+        subtitle: "Étapes 03 & 04",
+        text: "Couples réalistes machines / matériaux et limites physico-chimiques, suivis des façades, nœuds et études de cas bâties.",
+        lImg: "https://urbannext.net/wp-content/uploads/2018/04/02_Robotic_Collaboration.jpg",
+        lFb: "https://ceadgroup.com/wp-content/uploads/2025/09/Copy-of-RFL_Robot_2-scaled.jpg",
+        lCap: "Assemblage robotisé bois",
+        rImg: "https://ceadgroup.com/wp-content/uploads/2025/09/Copy-of-RFL_Robot_2-scaled.jpg",
+        rFb: "https://additiveplus.com/wp-content/uploads/caracol-heron-am-robot-hero.webp",
+        rCap: "Cellule robotisée grand format"
+      },
+      {
+        layout: "detail",
+        subtitle: "Étape 05 · Intérieur",
+        text: "Démonstration par l’agencement : mobilier sur mesure, cloisons acoustiques, luminaires sculptés et revêtements en relief.",
+        spec: [["Échelle", "1:1 · design d’espace"], ["Support", "Prototype & photo"]],
+        lImg: "https://michael-hansmeyer.com/images/digital-grotesque-II/digital-grotesque-II-22-m.jpg",
+        lFb: "https://www.3dmag.com/wp-content/uploads/sand-3d-printing-feature-mtgz8q4b.webp",
+        lCap: "Voûte sable — Digital Grotesque II",
+        rImg: "https://cobod.com/wp-content/uploads/2024/02/instagram-post-2174-1461x1080.jpg?width=0",
+        rFb: "https://cdn.prod.website-files.com/663de072aed25872de06c783/6798fa21339ebad652d04625_3d-concrete-printed-facade.webp",
+        rCap: "Texture architecturale grande échelle"
+      },
+      {
+        layout: "case",
+        subtitle: "Étape 06 · Défis & conclusion",
+        text: "Conclure sur les enjeux critiques : anisotropie, normalisation, ACV et pertinence de l’approche hybride en projet.",
+        lImg: "https://static-2026.dezeen.com/uploads/2021/04/tecla-3d-printed-home-mario-cucinella-architects_dezeen_2364_hero_7.jpg",
+        lFb: "https://3dprinting.com/wp-content/uploads/3d-printed-neva-home-local-stone-1.webp",
+        lCap: "TECLA — Habitat terre crue au crépuscule",
+        rImg: "https://www.totalmateria.com/images/Articles/N_Fig497_1.jpg",
+        rFb: "https://www.voxelmatters.com/wp-content/uploads/2019/12/Connector_FullAssembly_MX3D.jpg",
+        rCap: "Stratification métallique UAM"
+      }
+    ]
+  }
+];
+
+function escAttr(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function makeOfflineSVG(code, caption, isVideo) {
+  const safeCap = String(caption || "").replace(/[<>&'"]/g, "").slice(0, 40);
+  const bg = isVideo ? "#1c1b18" : "#e6e5e0";
+  const fg = isVideo ? "#f4f4f2" : "#3a3834";
+  const sub = isVideo ? "#b5b2aa" : "#7a7770";
+  const stroke = isVideo ? "#4a4842" : "#c2c0b9";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+    <rect width="600" height="800" fill="${bg}"/>
+    <g stroke="${stroke}" stroke-width="1" fill="none">
+      <path d="M0 160H600M0 320H600M0 480H600M0 640H600"/>
+      <path d="M120 0V800M240 0V800M360 0V800M480 0V800"/>
+    </g>
+    <rect x="60" y="60" width="480" height="680" stroke="${sub}" stroke-width="1.2" fill="none"/>
+    <text x="80" y="110" font-family="monospace" font-size="16" fill="${fg}" letter-spacing="3">${code}</text>
+    <text x="80" y="698" font-family="sans-serif" font-size="15" fill="${fg}">${safeCap}</text>
+    <text x="80" y="722" font-family="monospace" font-size="11" fill="${sub}" letter-spacing="2">${isVideo ? "APERÇU HORS-LIGNE · OUVRIR SUR YOUTUBE" : "PLANCHE HORS-LIGNE · OUVRIR EN LIGNE"}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+window.handleImgErr = function(img) {
+  const step = Number(img.dataset.step || 0);
+  if (step === 0 && img.dataset.fb) {
+    img.dataset.step = "1";
+    img.src = img.dataset.fb;
+  } else if (step < 2) {
+    img.dataset.step = "2";
+    img.src = makeOfflineSVG(img.dataset.code || "PLANCHE", img.alt, img.dataset.kind === "video");
+  }
+};
+
+function imgTag(src, fb, alt, code, eager, isVideo) {
+  const load = eager ? "eager" : "lazy";
+  return `<img src="${escAttr(src)}" data-fb="${escAttr(fb)}" data-code="${escAttr(code)}" data-kind="${isVideo ? "video" : "photo"}" data-step="0" alt="${escAttr(alt)}" loading="${load}" decoding="async" draggable="false" referrerpolicy="no-referrer" onerror="window.handleImgErr(this)">`;
+}
+
+function buildEmbedURL(id) {
+  let url = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;
+  if (!IS_LOCAL_FILE && window.location.origin && /^https?:\/\//i.test(window.location.origin)) {
+    url += `&origin=${encodeURIComponent(window.location.origin)}`;
+  }
+  return url;
+}
+
+function mountEmbedIframe(wrap, v) {
+  const ifr = document.createElement("iframe");
+  ifr.src = buildEmbedURL(v.id);
+  ifr.title = v.title;
+  ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  ifr.setAttribute("allowfullscreen", "");
+  wrap.innerHTML = "";
+  wrap.appendChild(ifr);
+}
+
+window.playShort = function(ev, btn, forceEmbed) {
+  ev.stopPropagation();
+  const page = btn.closest(".pg");
+  const wrap = btn.closest(".vid-frame") || (page && page.querySelector(".vid-frame"));
+  if (!wrap) return;
+  const idx = Number(wrap.dataset.vidx);
+  const v = VIDEOS[idx];
+  if (!v) return;
+
+  if (IS_LOCAL_FILE && !forceEmbed) {
+    window.open(v.url, "_blank", "noopener");
+    return;
+  }
+  mountEmbedIframe(wrap, v);
+};
+
+window.resetSingleVideo = function(ev, btn) {
+  ev.stopPropagation();
+  const page = btn.closest(".pg");
+  const wrap = page && page.querySelector(".vid-frame");
+  if (!wrap) return;
+  const idx = Number(wrap.dataset.vidx);
+  const v = VIDEOS[idx];
+  if (v) wrap.innerHTML = buildVideoPosterInner(v);
+};
+
+function resetAllVideos() {
+  document.querySelectorAll(".vid-frame").forEach(wrap => {
+    if (wrap.querySelector("iframe")) {
+      const idx = Number(wrap.dataset.vidx);
+      const v = VIDEOS[idx];
+      if (v) wrap.innerHTML = buildVideoPosterInner(v);
+    }
+  });
+}
+
+function buildVideoPosterInner(v) {
+  const modeLabel = IS_LOCAL_FILE ? "Ouvrir YouTube ↗" : "Lire ici · Short";
+  return `
+    <button class="vid-poster" type="button" aria-label="Lire ${escAttr(v.title)}" onclick="window.playShort(event, this, false)">
+      ${imgTag(`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, v.title, `VIDÉO ${v.num}`, true, true)}
+      <span class="vid-play" aria-hidden="true"></span>
+      <span class="vid-badge"><span>${modeLabel}</span><span>${v.duration}</span></span>
+    </button>`;
+}
+
+function barcodeSVG() {
+  const bars = [2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,1,2,1,1,2,2,1,3,1,1,2,1,2];
+  let x = 2, rects = "";
+  bars.forEach((w, i) => {
+    if (i % 2 === 0) rects += `<rect x="${x}" y="0" width="${w * 2.1}" height="40" fill="#24221f"/>`;
+    x += w * 2.5 + 1.2;
+  });
+  return `<svg class="cf-barcode" viewBox="0 0 ${Math.ceil(x + 2)} 48" aria-label="Code-barres éditorial">
+    ${rects}
+    <text x="2" y="47" font-family="monospace" font-size="6.2" fill="#5c5954" letter-spacing="0.8">9 782026 030203</text>
+  </svg>`;
+}
+
+// ---------- PROCEDURAL SATIN-COATED ART PAPER TEXTURES (BAKED ONCE AT STARTUP) ----------
+(function generatePaperTextures() {
+  try {
+    let seed = 133791;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    // 1. Matte-satin cellulose paper fiber grain (for multiply + soft-light)
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(256, 256);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (rand() + rand() - 1) * 15;
+      const v = Math.max(220, Math.min(255, Math.round(246 + n)));
+      d[i] = v;
+      d[i + 1] = Math.max(218, v - 1);
+      d[i + 2] = Math.max(214, v - 3);
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+
+    // Subtle interwoven cellulose micro-fibers
+    ctx.lineCap = "round";
+    for (let k = 0; k < 260; k++) {
+      const x = rand() * 256;
+      const y = rand() * 256;
+      const len = 4 + rand() * 14;
+      const ang = rand() * Math.PI * 2;
+      const dark = rand() > 0.45;
+      ctx.strokeStyle = dark
+        ? `rgba(146, 139, 126, ${(0.055 + rand() * 0.065).toFixed(3)})`
+        : `rgba(255, 254, 250, ${(0.14 + rand() * 0.1).toFixed(3)})`;
+      ctx.lineWidth = 0.5 + rand() * 0.65;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+      ctx.stroke();
+    }
+    const grainUrl = `url("${c.toDataURL("image/png")}")`;
+    document.documentElement.style.setProperty("--paper-grain-url", grainUrl);
+
+    // 2. Fine coated-paper micro-sheen sparkle texture (for screen over photos)
+    const s = document.createElement("canvas");
+    s.width = 256;
+    s.height = 256;
+    const sctx = s.getContext("2d");
+    const simg = sctx.createImageData(256, 256);
+    const sd = simg.data;
+    for (let i = 0; i < sd.length; i += 4) {
+      const r = rand();
+      const bright = r > 0.72 ? Math.round((r - 0.72) * 140) : 0;
+      sd[i] = 255;
+      sd[i + 1] = 252;
+      sd[i + 2] = 244;
+      sd[i + 3] = bright;
+    }
+    sctx.putImageData(simg, 0, 0);
+    document.documentElement.style.setProperty("--paper-sheen-grain-url", `url("${s.toDataURL("image/png")}")`);
+  } catch (_) {}
+})();
+
+// ---------- BUILD 64 ALIGNED PAGES (32 DOUBLE-SIDED LEAVES) ----------
+const PAGES = [];
+
+// 0: Front Cover
+PAGES.push({
+  label: "Couverture",
+  html: () => `
+    <div class="cover-front">
+      <div class="cf-header">
+        <div class="cf-meta">
+          <div>
+            <div class="cf-issue">03</div>
+            <div class="cf-sub">Nouveaux matériaux</div>
+            <div class="cf-details">
+              Édition 2026<br>
+              ${GROUP}<br>
+              Architecture &amp; 3D<br>
+              7 chap. · 2 vidéos
+            </div>
+          </div>
+          ${barcodeSVG()}
+        </div>
+        <div class="cf-brand">
+          <div class="cf-masthead">FAB 3D</div>
+          <div class="cf-made">Made with ${MADE_WITH}</div>
+          <div class="cf-index">
+            Résumé — Chaîne numérique — Technologies ISO/ASTM — Matériaux innovants — Architecture &amp; Intérieur — Limites, normes &amp; ACV — Exposé — Vidéos
+          </div>
+        </div>
+      </div>
+      <div class="cf-hero">
+        ${imgTag(COVER_IMG, COVER_FALLBACK, "Pavillon imprimé en 3D illuminé au crépuscule", "COUVERTURE", true, false)}
+        <div class="cf-hero-title">Impression 3D en Architecture</div>
+      </div>
+    </div>`
+});
+
+// 1: Sommaire
+PAGES.push({
+  label: "Sommaire",
+  html: () => `
+    <div class="pg pg-pad">
+      <div class="pg-head"><span>Index · FAB 3D N° 03</span><span>SOMMAIRE</span></div>
+      <div class="ed-num" style="margin-top:4%;margin-bottom:1%;">Sommaire</div>
+      <div class="ed-kicker">28 couples de pages · 4 par chapitre + 2 vidéos</div>
+      <div class="toc-list">
+        ${CHAPTERS.map(ch => {
+          const startPg = 3 + (ch.num - 1) * 8;
+          const pA = String((ch.num - 1) * 8 + 1).padStart(2, "0");
+          const pB = String(ch.num * 8).padStart(2, "0");
+          return `
+            <button class="toc-row" type="button" onclick="event.stopPropagation(); jumpToPage(${startPg});">
+              <span class="tr-n">0${ch.num}</span>
+              <span><span class="tr-t">${ch.short}</span><span class="tr-s">${ch.title}</span></span>
+              <span class="tr-p">P. ${pA}–${pB}</span>
+            </button>`;
+        }).join("")}
+        <button class="toc-row" type="button" onclick="event.stopPropagation(); jumpToPage(59);">
+          <span class="tr-n">★</span>
+          <span><span class="tr-t">Équipe &amp; Crédits</span><span class="tr-s">${GROUP}</span></span>
+          <span class="tr-p">P. 57–58</span>
+        </button>
+        <button class="toc-row" type="button" onclick="event.stopPropagation(); jumpToPage(61);">
+          <span class="tr-n">▶</span>
+          <span><span class="tr-t">Vidéos (YouTube Shorts)</span><span class="tr-s">Impression béton &amp; maquette multicolore</span></span>
+          <span class="tr-p">P. 59–60</span>
+        </button>
+      </div>
+      <div class="pg-foot"><span>${GROUP}</span><span>GLISSER →</span></div>
+    </div>`
+});
+
+// 2: Avant-propos
+PAGES.push({
+  label: "Avant-propos",
+  html: () => `
+    <div class="pg pg-pad">
+      <div class="pg-head"><span>Note d’édition</span><span>AVANT-PROPOS</span></div>
+      <div class="spacer-sm"></div>
+      <div class="ed-kicker">Monographie photographique · 2026</div>
+      <h2 class="ed-title">L’Impression 3D en Architecture</h2>
+      <p class="ed-lead">Sept chapitres synthétiques structurés en quatre couples de pages chacun, enrichis de planches iconographiques et prolongés par deux démonstrations vidéo en fin d’ouvrage.</p>
+      <div class="spacer-md"></div>
+      <div class="plate" style="flex:1.3;">
+        ${imgTag(CHAPTERS[0].spreads[0].lImg, CHAPTERS[0].spreads[0].lFb, "Pavillon paramétrique imprimé en 3D", "OUVERTURE", true, false)}
+      </div>
+      <div class="cap"><strong>${GROUP}</strong> — ${TEAM.join(" · ")}</div>
+      <div class="pg-foot">
+        <button class="ed-next" type="button" onclick="event.stopPropagation(); jumpToPage(61);">▶ Aller aux vidéos</button>
+        <button class="ed-next" type="button" onclick="event.stopPropagation(); jumpToPage(3);">Ch. 01 →</button>
+      </div>
+    </div>`
+});
+
+// 3..58: 7 Chapters x 4 Spreads x 2 Pages = 56 Pages
+CHAPTERS.forEach((ch, ci) => {
+  ch.spreads.forEach((sp, si) => {
+    const pLeft = (ci * 8) + (si * 2) + 1;
+    const pRight = pLeft + 1;
+    const pLS = String(pLeft).padStart(2, "0");
+    const pRS = String(pRight).padStart(2, "0");
+    const cNum = String(ch.num).padStart(2, "0");
+    const nextPgIdx = ci < CHAPTERS.length - 1 ? 3 + (ci + 1) * 8 : 59;
+    const nextLbl = ci < CHAPTERS.length - 1 ? `Ch. 0${ch.num + 1} →` : `Équipe →`;
+    const eager = ci === 0 && si === 0;
+
+    let leftFn, rightFn;
+    if (sp.layout === "opening" || sp.layout === "case") {
+      leftFn = () => `
+        <div class="pg pg-bleed">
+          <div class="plate-bleed">
+            ${imgTag(sp.lImg, sp.lFb, sp.lCap, `CH.${cNum} · ${si + 1}/4`, eager, false)}
+            <div class="bleed-cap"><span>${sp.lCap}</span><span>P. ${pLS}</span></div>
+          </div>
+        </div>`;
+    } else if (sp.layout === "process") {
+      leftFn = () => `
+        <div class="pg pg-pad">
+          <div class="pg-head"><span>${ch.kicker} · ${ch.short}</span><span>Couple ${si + 1}/4</span></div>
+          <div class="spacer-sm"></div>
+          <div class="plate" style="flex:1.5;">${imgTag(sp.lImg, sp.lFb, sp.lCap, `PL. ${pLS}`, eager, false)}</div>
+          <div class="cap"><strong>FIG. ${pLS}</strong> — ${sp.lCap}</div>
+          <div class="pg-foot"><span>FAB 3D · N° 03</span><span>P. ${pLS}</span></div>
+        </div>`;
+    } else {
+      leftFn = () => `
+        <div class="pg pg-pad">
+          <div class="pg-head"><span>${ch.kicker} · Détail</span><span>Couple ${si + 1}/4</span></div>
+          <div class="spacer-sm"></div>
+          <div class="plate" style="flex:1.25;">${imgTag(sp.lImg, sp.lFb, sp.lCap, `PL. ${pLS}`, eager, false)}</div>
+          <div class="cap"><strong>FIG. ${pLS}</strong> — ${sp.lCap}</div>
+          <div class="ed-spec">${sp.spec.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("")}</div>
+          <div class="pg-foot"><span>ANALYSE TECHNIQUE</span><span>P. ${pLS}</span></div>
+        </div>`;
+    }
+
+    if (sp.layout === "opening") {
+      rightFn = () => `
+        <div class="pg pg-pad">
+          <div class="pg-head"><span>${ch.kicker}</span><span>Couple ${si + 1}/4</span></div>
+          <div class="ed-num">${cNum}</div>
+          <h2 class="ed-title">${ch.title}</h2>
+          <p class="ed-lead">${sp.text}</p>
+          <div class="spacer-md"></div>
+          <div class="plate" style="flex:1;">${imgTag(sp.rImg, sp.rFb, sp.rCap, `PL. ${pRS}`, eager, false)}</div>
+          <div class="cap"><strong>FIG. ${pRS}</strong> — ${sp.rCap}</div>
+          <div class="pg-foot"><span>${sp.subtitle}</span><span>P. ${pRS}</span></div>
+        </div>`;
+    } else if (sp.layout === "process") {
+      rightFn = () => `
+        <div class="pg pg-pad">
+          <div class="pg-head"><span>${sp.subtitle}</span><span>Couple ${si + 1}/4</span></div>
+          <div class="spacer-md"></div>
+          <div class="ed-kicker">${ch.short} · ${si + 1} / 4</div>
+          <p class="ed-note">${sp.text}</p>
+          <div class="ed-rule"></div>
+          <div class="plate" style="flex:1.3;">${imgTag(sp.rImg, sp.rFb, sp.rCap, `PL. ${pRS}`, eager, false)}</div>
+          <div class="cap"><strong>FIG. ${pRS}</strong> — ${sp.rCap}</div>
+          <div class="pg-foot"><span>MONOGRAPHIE 3D</span><span>P. ${pRS}</span></div>
+        </div>`;
+    } else if (sp.layout === "detail") {
+      rightFn = () => `
+        <div class="pg pg-pad">
+          <div class="pg-head"><span>${sp.subtitle}</span><span>Couple ${si + 1}/4</span></div>
+          <div class="spacer-sm"></div>
+          <p class="ed-note" style="margin-bottom:3.5%;">${sp.text}</p>
+          <div class="plate" style="flex:1.6;">${imgTag(sp.rImg, sp.rFb, sp.rCap, `PL. ${pRS}`, eager, false)}</div>
+          <div class="cap"><strong>FIG. ${pRS}</strong> — ${sp.rCap}</div>
+          <div class="pg-foot"><span>FAB 3D · N° 03</span><span>P. ${pRS}</span></div>
+        </div>`;
+    } else {
+      rightFn = () => `
+        <div class="pg pg-pad">
+          <div class="pg-head"><span>Synthèse · ${ch.kicker}</span><span>Couple 4/4</span></div>
+          <div class="spacer-sm"></div>
+          <div class="ed-kicker">${sp.subtitle}</div>
+          <p class="ed-lead">${sp.text}</p>
+          <div class="spacer-sm"></div>
+          <div class="plate" style="flex:1.25;">${imgTag(sp.rImg, sp.rFb, sp.rCap, `PL. ${pRS}`, eager, false)}</div>
+          <div class="cap"><strong>FIG. ${pRS}</strong> — ${sp.rCap}</div>
+          <div class="pg-foot">
+            <button class="ed-next" type="button" onclick="event.stopPropagation(); jumpToPage(${nextPgIdx});">${nextLbl}</button>
+            <span>P. ${pRS}</span>
+          </div>
+        </div>`;
+    }
+
+    PAGES.push({ label: `Ch. ${cNum} · ${si + 1}/4 · V`, html: leftFn });
+    PAGES.push({ label: `Ch. ${cNum} · ${si + 1}/4 · R`, html: rightFn });
+  });
+});
+
+// 59: Équipe & Crédits
+PAGES.push({
+  label: "Équipe & Crédits",
+  html: () => `
+    <div class="pg pg-pad">
+      <div class="pg-head"><span>Colophon &amp; Crédits</span><span>P. 57</span></div>
+      <div class="ed-num" style="margin-top:6%;">Équipe</div>
+      <div class="ed-kicker">${GROUP} · Nouveaux matériaux et technologies</div>
+      <div class="credits-grid">
+        ${TEAM.map((n, i) => `
+          <div class="credit-card">
+            <div class="cc-i">0${i + 1}</div>
+            <div class="cc-name">${n}</div>
+            <div class="cc-grp">${GROUP}</div>
+          </div>`).join("")}
+      </div>
+      <p class="ed-note" style="margin-top:auto;margin-bottom:4%;color:var(--ink-muted);">
+        Recherche académique : L’Impression 3D (Fabrication Additive) en Architecture, Design d’Intérieur et Ingénierie.
+      </p>
+      <div class="pg-foot"><span>${GROUP}</span><span>P. 57</span></div>
+    </div>`
+});
+
+// 60: Annexe Vidéos
+PAGES.push({
+  label: "Annexe Vidéos",
+  html: () => `
+    <div class="pg pg-pad">
+      <div class="pg-head"><span>Annexe audiovisuelle</span><span>P. 58</span></div>
+      <div class="ed-num" style="margin-top:6%;">Vidéos</div>
+      <div class="ed-kicker">Deux démonstrations YouTube Shorts · pages suivantes</div>
+      <p class="ed-lead" style="margin-bottom:6%;">Tournez la page pour visionner les deux séquences verticales côte à côte, ou lancez directement chaque lien ci-dessous.</p>
+      <div>
+        ${VIDEOS.map((v, i) => `
+          <button class="vid-index-card" type="button" onclick="event.stopPropagation(); jumpToPage(${61 + i});">
+            <span class="vi-n">${v.num}</span>
+            <span>
+              <span class="vi-t" style="display:block;">${v.title}</span>
+              <span class="vi-s" style="display:block;">${v.channel} · ${v.duration}</span>
+            </span>
+            <span class="vi-go">Voir →</span>
+          </button>`).join("")}
+      </div>
+      <p class="cap" style="margin-top:auto;padding-bottom:3%;">
+        ${IS_LOCAL_FILE
+          ? "Mode fichier local détecté : un clic ouvre YouTube sans Erreur 153 (hébergez en HTTPS ou localhost pour le lecteur intégré)."
+          : "Lecture intégrée active sur ce serveur (HTTP/HTTPS) avec lien direct vers YouTube."}
+      </p>
+      <div class="pg-foot">
+        <button class="ed-next" type="button" onclick="event.stopPropagation(); jumpToPage(61);">Couple vidéo →</button>
+        <span>P. 58</span>
+      </div>
+    </div>`
+});
+
+// 61 & 62: Final Two-Page Video Spread
+VIDEOS.forEach((v, i) => {
+  const pNum = 59 + i;
+  PAGES.push({
+    label: `Vidéo ${v.num}`,
+    html: () => `
+      <div class="pg pg-pad">
+        <div class="pg-head">
+          <span>Vidéo ${v.num} / 02 · YouTube Short</span>
+          <span>P. ${pNum}</span>
+        </div>
+        <div class="vid-wrap">
+          <div class="vid-frame" data-vid="${escAttr(v.id)}" data-vidx="${i}" data-title="${escAttr(v.title)}">
+            ${buildVideoPosterInner(v)}
+          </div>
+        </div>
+        <div class="vid-meta">
+          <div style="min-width:0;">
+            <div class="vid-title">${v.title}</div>
+            <div class="vid-sub">${v.channel} · ${v.duration}</div>
+          </div>
+          <div class="vid-actions">
+            ${IS_LOCAL_FILE
+              ? `<button class="vid-link subtle" type="button" title="Tester le lecteur intégré" onclick="window.playShort(event, this, true)">Intégré</button>`
+              : `<button class="vid-link subtle" type="button" title="Réinitialiser l’aperçu" onclick="window.resetSingleVideo(event, this)">↺</button>`}
+            <a class="vid-link" href="${escAttr(v.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Ouvrir ↗</a>
+          </div>
+        </div>
+        ${IS_LOCAL_FILE ? `<div class="vid-hint">Fichier local : cliquez l’aperçu pour ouvrir sur YouTube (évite l’Erreur 153).</div>` : ""}
+        <div class="pg-foot" style="margin-top:2.2%;">
+          <span>${v.tag}</span>
+          <span>P. ${pNum}</span>
+        </div>
+      </div>`
+  });
+});
+
+// 63: Back Cover
+PAGES.push({
+  label: "4e de couverture",
+  html: () => `
+    <div class="cover-back">
+      <div class="ed-kicker">Fin de l’édition · 2026</div>
+      <div>
+        <div class="cb-mark">FAB 3D</div>
+        <p class="cb-center" style="margin-top:14px;">
+          Fabrication additive en architecture, design d’intérieur et ingénierie.<br><br>
+          ${TEAM.join(" — ")}<br>
+          ${GROUP}
+        </p>
+        <div class="cb-actions">
+          <button class="cb-btn" type="button" onclick="event.stopPropagation(); jumpToPage(0);">↺ Rouvrir</button>
+          <button class="cb-btn ghost" type="button" onclick="event.stopPropagation(); jumpToPage(61);">▶ Vidéos</button>
+        </div>
+      </div>
+      <div class="pg-foot" style="margin-top:0;">
+        <span>NOUVEAUX MATÉRIAUX</span>
+        <span>N° 03</span>
+      </div>
+    </div>`
+});
+
+// ---------- BUILD 3D DESKTOP LEAVES (32 leaves = 64 faces) ----------
+const TOTAL_PAGES = PAGES.length;     // 64
+const TOTAL_LEAVES = TOTAL_PAGES / 2; // 32
+const MAX_STACK_PX = 16;              // Physical 64-page paper block thickness
+const SHEET_THICKNESS = MAX_STACK_PX / TOTAL_LEAVES;
+
+const bookEl = document.getElementById("book");
+const bookShadowEl = document.getElementById("bookShadow");
+const bookContactEl = document.getElementById("bookContactShadow");
+const bookSpineEl = document.getElementById("bookSpine");
+const stackLeftEl = document.getElementById("stackLeft");
+const stackRightEl = document.getElementById("stackRight");
+const spineGutterEl = document.getElementById("spineGutter");
+
+const leaves = [];
+const leafState = [];
+
+for (let i = 0; i < TOTAL_LEAVES; i++) {
+  const leaf = document.createElement("div");
+  leaf.className = "leaf";
+  leaf.dataset.index = i;
+  leaf.innerHTML = `
+    <div class="face face-front">
+      ${PAGES[i * 2].html()}
+      <div class="paper-grain"></div>
+      <div class="paper-light"></div>
+      <div class="paper-cast"></div>
+      <div class="corner-hint"></div>
+    </div>
+    <div class="face face-back">
+      ${PAGES[i * 2 + 1].html()}
+      <div class="paper-grain"></div>
+      <div class="paper-light"></div>
+      <div class="paper-cast"></div>
+      <div class="corner-hint"></div>
+    </div>`;
+  bookEl.appendChild(leaf);
+
+  const front = leaf.querySelector(".face-front");
+  const back = leaf.querySelector(".face-back");
+  leaves.push({
+    el: leaf,
+    front,
+    back,
+    frontLight: front.querySelector(".paper-light"),
+    backLight: back.querySelector(".paper-light"),
+    frontCast: front.querySelector(".paper-cast"),
+    backCast: back.querySelector(".paper-cast"),
+    frontHint: front.querySelector(".corner-hint"),
+    backHint: back.querySelector(".corner-hint")
+  });
+  leafState.push({
+    p: 0,       // 0 = flat on right stack, 1 = flat on left stack (-180deg)
+    target: 0,
+    v: 0,       // spring velocity
+    delay: 0,   // cascade stagger delay (seconds)
+    pitch: 0    // vertical corner-grab twist
+  });
+}
+
+// ---------- INDEX DRAWER ----------
+const drawer = document.getElementById("drawer");
+const drawerList = document.getElementById("drawerList");
+const indexEntries = [
+  { num: "—", label: "Couverture", pgIdx: 0, endIdx: 0, meta: "FAB 3D" },
+  { num: "00", label: "Sommaire", pgIdx: 1, endIdx: 2, meta: "Index" },
+  ...CHAPTERS.map(ch => ({
+    num: "0" + ch.num,
+    label: ch.short,
+    pgIdx: 3 + (ch.num - 1) * 8,
+    endIdx: 2 + ch.num * 8,
+    meta: "4 couples"
+  })),
+  { num: "★", label: "Équipe & Crédits", pgIdx: 59, endIdx: 60, meta: GROUP },
+  { num: "▶", label: "Vidéos (Shorts)", pgIdx: 61, endIdx: 62, meta: "2 vidéos" },
+  { num: "■", label: "4e de couverture", pgIdx: 63, endIdx: 63, meta: "Fin" }
+];
+
+const drawerButtons = [];
+indexEntries.forEach(item => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "drawer-item";
+  b.dataset.start = item.pgIdx;
+  b.dataset.end = item.endIdx;
+  b.innerHTML = `<span class="di-num">${item.num}</span><span>${item.label}</span><span class="di-pg">${item.meta}</span>`;
+  b.onclick = () => { jumpToPage(item.pgIdx); drawer.classList.remove("open"); };
+  drawerList.appendChild(b);
+  drawerButtons.push(b);
+});
+
+// ---------- GLOBAL STATE ----------
+let currentPage = 0;
+let currentLeafStep = 0;
+let userForcedMode = null;
+let sunModeIdx = 0; // 0: Soleil (vivid), 1: Atelier (soft), 2: Mat (minimal)
+let hasInteracted = false;
+
+const SUN_MODES = [
+  { label: "☀", title: "Lumière : Soleil d'atelier", power: "1.0", warmth: "1.0", active: true },
+  { label: "◐", title: "Lumière : Studio doux", power: "0.52", warmth: "0.45", active: true },
+  { label: "○", title: "Lumière : Papier mat", power: "0.14", warmth: "0.2", active: false }
+];
+
+const statusTxt = document.getElementById("statusTxt");
+const dragHint = document.getElementById("dragHint");
+
+function markInteracted() {
+  if (!hasInteracted) {
+    hasInteracted = true;
+    dragHint.classList.add("hide");
+  }
+}
+
+// ---------- PHYSICAL BLINN-PHONG SUNLIGHT & SPECULAR SHEEN MODEL ----------
+const sun = {
+  lx: 0.44, ly: -0.34, lz: 0.84,
+  targetLx: 0.44, targetLy: -0.34,
+  tiltX: 5.0, tiltY: 0,
+  targetTiltX: 5.0, targetTiltY: 0
+};
+
+function computePaperLighting(angleRad, isBack) {
+  // Surface normal of a leaf rotated by -angleRad around Y axis:
+  // Front face starts at (0,0,1) -> (-sin(a), 0, cos(a))
+  // Back face is opposite normal -> (sin(a), 0, -cos(a))
+  const s = Math.sin(angleRad);
+  const c = Math.cos(angleRad);
+  const nx = isBack ? s : -s;
+  const nz = isBack ? -c : c;
+
+  const lLen = Math.hypot(sun.lx, sun.ly, sun.lz) || 1;
+  const lx = sun.lx / lLen;
+  const ly = sun.ly / lLen;
+  const lz = sun.lz / lLen;
+
+  // Lambertian diffuse
+  const ndotl = Math.max(0, nx * lx + nz * lz);
+
+  // Blinn-Phong half-vector H = normalize(L + V), V = (0, 0, 1)
+  const hx = lx;
+  const hy = ly;
+  const hz = lz + 1;
+  const hLen = Math.hypot(hx, hy, hz) || 1;
+  const ndoth = Math.max(0, (nx * hx + nz * hz) / hLen);
+
+  // Brilliant silk-gloss coated-paper specular peak + broad satin shimmer
+  const spec = Math.pow(ndoth, 11) * 0.62 + Math.pow(ndoth, 3.2) * 0.16;
+
+  // Specular glint sweeps smoothly across the glossy page & photos as angle rotates
+  const p = angleRad / Math.PI;
+  const rawPos = isBack
+    ? (110 - (p - 0.5) * 128 + sun.lx * 34)
+    : (70 - p * 118 + sun.lx * 34);
+  const specPos = Math.max(-20, Math.min(120, rawPos));
+  const specY = Math.max(10, Math.min(82, 24 - sun.ly * 42));
+
+  // Realistic soft darkening when rotated away from studio window
+  const shade = Math.max(0, (1 - ndotl) * 0.44);
+  const bend = Math.sin(angleRad);
+
+  return { spec, specPos, specY, shade, bend };
+}
+
+function applyFaceLighting(faceEl, lightEl, angleRad, isBack) {
+  const L = computePaperLighting(angleRad, isBack);
+  const specStr = L.spec.toFixed(3);
+  const posStr = `${L.specPos.toFixed(1)}%`;
+  const yStr = `${L.specY.toFixed(1)}%`;
+  // Setting on faceEl ensures photo gloss overlays inherit the exact same live sunlight angle
+  faceEl.style.setProperty("--spec-pos", posStr);
+  faceEl.style.setProperty("--spec-y", yStr);
+  faceEl.style.setProperty("--spec-alpha", specStr);
+  lightEl.style.setProperty("--spec-pos", posStr);
+  lightEl.style.setProperty("--spec-y", yStr);
+  lightEl.style.setProperty("--spec-alpha", specStr);
+  lightEl.style.setProperty("--shade-alpha", L.shade.toFixed(3));
+  lightEl.style.setProperty("--bend-alpha", L.bend.toFixed(3));
+}
+
+// ---------- MODE DETECTION ----------
+function detectMode() {
+  if (userForcedMode) return userForcedMode;
+  return (window.innerWidth <= 820 || window.innerHeight > window.innerWidth) ? "single" : "spread";
+}
+
+function getMode() {
+  return document.body.classList.contains("mode-single") ? "single" : "spread";
+}
+
+function pageToStep(pgIdx) {
+  return Math.max(0, Math.min(TOTAL_LEAVES, Math.floor((pgIdx + 1) / 2)));
+}
+
+function preloadNeighbors(pgIdx) {
+  [pgIdx - 2, pgIdx - 1, pgIdx, pgIdx + 1, pgIdx + 2, pgIdx + 3].forEach(idx => {
+    if (idx < 0 || idx >= TOTAL_PAGES) return;
+    const leaf = leaves[Math.floor(idx / 2)];
+    if (leaf) leaf.el.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
+  });
+}
+
+// ---------- DESKTOP 3D BOOK PHYSICS & RENDER ENGINE ----------
+const dDrag = {
+  active: false,
+  pointerId: null,
+  leafIdx: -1,
+  dir: 0,
+  startX: 0,
+  startY: 0,
+  startP: 0,
+  lastX: 0,
+  lastT: 0,
+  vel: 0,
+  moved: false,
+  clickedLeft: false,
+  grabYNorm: 0
+};
+
+const desktopHoverPeek = { idx: -1, amount: 0, target: 0 };
+
+function getBookPageWidth() {
+  return bookEl.getBoundingClientRect().width || 460;
+}
+
+function setDesktopTargets(targetStep, instant) {
+  resetAllVideos();
+  const prevStep = currentLeafStep;
+  currentLeafStep = Math.max(0, Math.min(TOTAL_LEAVES, targetStep));
+  const delta = Math.abs(currentLeafStep - prevStep);
+
+  for (let i = 0; i < TOTAL_LEAVES; i++) {
+    const st = leafState[i];
+    const tgt = i < currentLeafStep ? 1 : 0;
+    if (instant) {
+      st.p = tgt;
+      st.target = tgt;
+      st.v = 0;
+      st.delay = 0;
+      st.pitch = 0;
+    } else if (st.target !== tgt) {
+      st.target = tgt;
+      st.pitch = 0;
+      if (delta > 1) {
+        const order = tgt === 1 ? (i - prevStep) : (prevStep - 1 - i);
+        const clampedOrder = Math.max(0, order);
+        const stepDelay = Math.min(0.052, 0.36 / Math.max(1, delta));
+        st.delay = clampedOrder * stepDelay;
+      } else {
+        st.delay = 0;
+      }
+    }
+  }
+
+  currentPage = currentLeafStep === 0 ? 0 : Math.min(TOTAL_PAGES - 1, currentLeafStep * 2 - 1);
+  preloadNeighbors(currentPage);
+  updateStatus();
+  ensureAnimLoop();
+}
+
+function renderDesktopFrame() {
+  const pageW = getBookPageWidth();
+
+  const pFirst = leafState[0].p;
+  const pLast = leafState[TOTAL_LEAVES - 1].p;
+
+  // Smoothly center closed front cover (0), open two-page spread (+0.5W), and closed back cover (+1.0W)
+  const shiftFactor = 0.5 * pFirst + 0.5 * pLast;
+  bookEl.style.setProperty("--book-shift", `${(shiftFactor * pageW).toFixed(2)}px`);
+  bookEl.style.setProperty("--tilt-x", `${sun.tiltX.toFixed(2)}deg`);
+  bookEl.style.setProperty("--tilt-y", `${sun.tiltY.toFixed(2)}deg`);
+
+  // Dynamic continuous paper stack volume on left & right sides
+  let sumP = 0;
+  for (let i = 0; i < TOTAL_LEAVES; i++) sumP += leafState[i].p;
+  const leftDepth = Math.max(0, (sumP / TOTAL_LEAVES) * MAX_STACK_PX);
+  const rightDepth = Math.max(0, ((TOTAL_LEAVES - sumP) / TOTAL_LEAVES) * MAX_STACK_PX);
+
+  stackLeftEl.style.setProperty("--depth", `${leftDepth.toFixed(2)}px`);
+  stackRightEl.style.setProperty("--depth", `${rightDepth.toFixed(2)}px`);
+  stackLeftEl.style.opacity = leftDepth > 0.35 ? "1" : "0";
+  stackRightEl.style.opacity = rightDepth > 0.35 ? "1" : "0";
+
+  // 3D Bound Spine accurately spans z in [0, +16px] for both front-closed and back-closed states
+  if (pLast > 0.5) {
+    bookSpineEl.style.opacity = Math.min(1, (pLast - 0.35) * 1.6).toFixed(3);
+    bookSpineEl.style.left = `-${MAX_STACK_PX}px`;
+    bookSpineEl.style.transformOrigin = "right center";
+    bookSpineEl.style.transform = "rotateY(90deg)";
+  } else {
+    bookSpineEl.style.opacity = Math.min(1, Math.max(0, 1 - pFirst * 1.35)).toFixed(3);
+    bookSpineEl.style.left = "0px";
+    bookSpineEl.style.transformOrigin = "left center";
+    bookSpineEl.style.transform = "rotateY(-90deg)";
+  }
+
+  // Open-book gutter valley shadow
+  const openAmt = Math.min(pFirst, 1 - pLast);
+  spineGutterEl.style.opacity = (openAmt * 0.88).toFixed(3);
+  const maxZ = Math.max(leftDepth, rightDepth) + 0.8;
+  spineGutterEl.style.transform = `translateZ(${maxZ.toFixed(2)}px)`;
+
+  // Dynamic studio table shadow & contact shadow
+  const footprintW = pageW * (1 + openAmt * 0.98);
+  const footprintCenter = pageW * (0.5 - pFirst * 0.5 - pLast * 0.5);
+  bookShadowEl.style.width = `${footprintW.toFixed(1)}px`;
+  bookShadowEl.style.left = `${footprintCenter.toFixed(1)}px`;
+  bookContactEl.style.width = `${(footprintW * 0.98).toFixed(1)}px`;
+  bookContactEl.style.left = `${(footprintCenter - footprintW * 0.49).toFixed(1)}px`;
+
+  // Identify most prominent turning leaf for cast shadows
+  let turningIdx = -1;
+  let turningP = 0;
+  let maxMid = 0;
+  for (let i = 0; i < TOTAL_LEAVES; i++) {
+    const p = leafState[i].p;
+    const mid = Math.sin(p * Math.PI);
+    if (mid > maxMid) {
+      maxMid = mid;
+      turningIdx = i;
+      turningP = p;
+    }
+  }
+
+  // Subtle natural open-book sculptural arch (~2deg on resting open spread leaves)
+  const archOffset = openAmt * 0.011; // ~2deg
+
+  for (let i = 0; i < TOTAL_LEAVES; i++) {
+    const L = leaves[i];
+    const st = leafState[i];
+    const isMoving = Math.abs(st.p - st.target) > 0.0005 || Math.abs(st.v) > 0.001 || (dDrag.active && dDrag.leafIdx === i);
+    const isVisibleTop = (
+      i === currentLeafStep ||
+      i === currentLeafStep - 1 ||
+      i === currentLeafStep + 1 ||
+      i === currentLeafStep - 2 ||
+      i === 0 ||
+      i === TOTAL_LEAVES - 1 ||
+      isMoving
+    );
+
+    L.el.classList.toggle("is-culled", !isVisibleTop);
+    L.el.classList.toggle("is-active", isMoving);
+
+    const interactive = (i === currentLeafStep || i === currentLeafStep - 1 || (dDrag.active && dDrag.leafIdx === i));
+    L.el.classList.toggle("is-interactive", interactive);
+
+    if (!isVisibleTop) continue;
+
+    let pRender = st.p;
+    // Apply gentle natural open-book saddle arch ONLY on resting top open pages
+    if (!isMoving && openAmt > 0.5) {
+      if (i === currentLeafStep && pRender === 0) pRender = archOffset;
+      else if (i === currentLeafStep - 1 && pRender === 1) pRender = 1 - archOffset;
+    }
+    if (!dDrag.active && desktopHoverPeek.idx === i && Math.abs(desktopHoverPeek.amount) > 0.0005) {
+      pRender = Math.max(0, Math.min(1, pRender + desktopHoverPeek.amount));
+    }
+
+    const angleDeg = -180 * pRender;
+    const angleRad = Math.PI * pRender;
+
+    // Exact physical stack Z position (zero Z-fighting) + gentle mid-turn arch lift
+    const zRight = (TOTAL_LEAVES - 1 - i) * SHEET_THICKNESS;
+    const zLeft = i * SHEET_THICKNESS;
+    const zBase = zRight * (1 - pRender) + zLeft * pRender;
+    const zArc = Math.sin(angleRad) * 2.4;
+
+    // Subtle organic corner-grab pitch
+    const pitchDeg = st.pitch * Math.sin(angleRad) * 2.4;
+
+    L.el.style.transform = `translate3d(0, 0, ${(zBase + zArc).toFixed(2)}px) rotateY(${angleDeg.toFixed(3)}deg)${Math.abs(pitchDeg) > 0.02 ? ` rotateX(${pitchDeg.toFixed(2)}deg)` : ""}`;
+    L.el.style.zIndex = pRender < 0.5 ? (TOTAL_LEAVES - i + 40) : (i + 1);
+
+    if (pRender < 0.55) {
+      applyFaceLighting(L.front, L.frontLight, angleRad, false);
+    }
+    if (pRender > 0.45) {
+      applyFaceLighting(L.back, L.backLight, angleRad, true);
+    }
+
+    // Directional cast shadow projected onto the exposed page beneath the turning leaf
+    let frontCastAlpha = 0, frontCastEdge = 0, frontCastSoft = 24;
+    let backCastAlpha = 0, backCastEdge = 0, backCastSoft = 24;
+
+    if (turningIdx !== -1 && maxMid > 0.004) {
+      if (i === turningIdx + 1 && turningP < 0.92) {
+        const lift = Math.sin(turningP * Math.PI);
+        frontCastAlpha = Math.max(0, (1 - turningP) * 0.94);
+        frontCastEdge = Math.max(0, (1 - turningP * 1.12) * 86);
+        frontCastSoft = 14 + lift * 28;
+      } else if (i === turningIdx - 1 && turningP > 0.08) {
+        const lift = Math.sin(turningP * Math.PI);
+        backCastAlpha = Math.max(0, turningP * 0.94);
+        backCastEdge = Math.max(0, ((turningP - 0.08) / 0.92) * 86);
+        backCastSoft = 14 + lift * 28;
+      }
+    }
+
+    if (frontCastAlpha > 0.005) {
+      L.frontCast.style.opacity = "1";
+      L.frontCast.style.setProperty("--cast-strength", frontCastAlpha.toFixed(3));
+      L.frontCast.style.setProperty("--cast-edge", `${frontCastEdge.toFixed(1)}%`);
+      L.frontCast.style.setProperty("--cast-soft", `${frontCastSoft.toFixed(1)}%`);
+    } else {
+      L.frontCast.style.opacity = "0";
+    }
+
+    if (backCastAlpha > 0.005) {
+      L.backCast.style.opacity = "1";
+      L.backCast.style.setProperty("--cast-strength", backCastAlpha.toFixed(3));
+      L.backCast.style.setProperty("--cast-edge", `${backCastEdge.toFixed(1)}%`);
+      L.backCast.style.setProperty("--cast-soft", `${backCastSoft.toFixed(1)}%`);
+    } else {
+      L.backCast.style.opacity = "0";
+    }
+  }
+}
+
+// ---------- PHONE / SINGLE-PAGE TRUE 3D ENGINE (OPTIMIZED 3-LAYER VIRTUALIZATION) ----------
+const singleBookEl = document.getElementById("singleBook");
+const singleStackEl = document.getElementById("singleStack");
+const sUnderEl = document.getElementById("sUnder");
+const sUnderContent = document.getElementById("sUnderContent");
+const sUnderLight = document.getElementById("sUnderLight");
+const sUnderCast = document.getElementById("sUnderCast");
+const sLeafEl = document.getElementById("sLeaf");
+const sFrontEl = document.getElementById("sFront");
+const sFrontContent = document.getElementById("sFrontContent");
+const sFrontLight = document.getElementById("sFrontLight");
+const sBackEl = document.getElementById("sBack");
+const sBackLight = document.getElementById("sBackLight");
+
+// Single-page 3D sweep angle: -116deg swings completely past the phone's left spine bezel
+// with realistic glowing reverse paper visible past -90deg and ZERO dead-zone when dragging back!
+const SINGLE_MAX_DEG = 116;
+
+const sState = {
+  turning: false,
+  dir: 0,             // +1 = turning currentPage off to reveal next; -1 = bringing prevPage in from left
+  p: 0,               // 0 = flat on stack, 1 = fully swung past left spine
+  target: 0,
+  v: 0,
+  fromIdx: 0,
+  toIdx: 0,
+  pitch: 0,
+  renderedFront: -1,
+  renderedUnder: -1
+};
+
+const sDrag = {
+  active: false,
+  pointerId: null,
+  startX: 0,
+  startY: 0,
+  lastX: 0,
+  lastT: 0,
+  vel: 0,
+  moved: false,
+  dir: 0,
+  grabYNorm: 0
+};
+
+function mountSingleContent(slotEl, pageIdx, cacheKey) {
+  if (sState[cacheKey] === pageIdx) return;
+  sState[cacheKey] = pageIdx;
+  slotEl.innerHTML = PAGES[pageIdx].html();
+}
+
+function syncSingleIdle(idx) {
+  resetAllVideos();
+  currentPage = Math.max(0, Math.min(TOTAL_PAGES - 1, idx));
+  sState.turning = false;
+  sState.dir = 0;
+  sState.p = 0;
+  sState.target = 0;
+  sState.v = 0;
+  sState.pitch = 0;
+  sState.fromIdx = currentPage;
+  sState.toIdx = currentPage;
+
+  mountSingleContent(sFrontContent, currentPage, "renderedFront");
+  sUnderEl.style.visibility = "hidden";
+  sLeafEl.classList.remove("is-active");
+  sLeafEl.style.opacity = "1";
+  preloadNeighbors(currentPage);
+  updateStatus();
+  renderSingleFrame();
+}
+
+function beginSingleTurn(dir, targetIdx) {
+  if (dir > 0 && currentPage >= TOTAL_PAGES - 1) return false;
+  if (dir < 0 && currentPage <= 0) return false;
+  resetAllVideos();
+
+  const nextIdx = (typeof targetIdx === "number")
+    ? Math.max(0, Math.min(TOTAL_PAGES - 1, targetIdx))
+    : currentPage + dir;
+
+  if (nextIdx === currentPage) return false;
+
+  sState.turning = true;
+  sState.dir = dir;
+  sState.fromIdx = currentPage;
+  sState.toIdx = nextIdx;
+  sUnderEl.style.visibility = "visible";
+  sLeafEl.classList.add("is-active");
+
+  if (dir > 0) {
+    mountSingleContent(sFrontContent, currentPage, "renderedFront");
+    mountSingleContent(sUnderContent, nextIdx, "renderedUnder");
+    sState.p = 0;
+    sState.target = 1;
+  } else {
+    mountSingleContent(sUnderContent, currentPage, "renderedUnder");
+    mountSingleContent(sFrontContent, nextIdx, "renderedFront");
+    sState.p = 1;
+    sState.target = 0;
+  }
+
+  sState.v = 0;
+  preloadNeighbors(nextIdx);
+  return true;
+}
+
+function renderSingleFrame() {
+  const effectivePage = sState.turning
+    ? (sState.dir > 0 ? sState.fromIdx + sState.p : sState.toIdx + sState.p)
+    : currentPage;
+  const remainFrac = Math.max(0.14, 1 - (effectivePage / (TOTAL_PAGES - 1)) * 0.86);
+  const depth = remainFrac * 12;
+
+  singleStackEl.style.setProperty("--depth", `${depth.toFixed(2)}px`);
+  singleBookEl.style.setProperty("--s-z-under", `${Math.max(0.5, depth - 0.5).toFixed(2)}px`);
+  singleBookEl.style.setProperty("--s-z-top", `${depth.toFixed(2)}px`);
+  singleBookEl.style.setProperty("--s-tilt-x", `${(3.0 + (sun.tiltX - 5.0) * 0.45).toFixed(2)}deg`);
+  singleBookEl.style.setProperty("--s-tilt-y", `${(sun.tiltY * 0.5).toFixed(2)}deg`);
+
+  const p = sState.turning ? sState.p : 0;
+  const angleDeg = -SINGLE_MAX_DEG * p;
+  const angleRad = (SINGLE_MAX_DEG * Math.PI / 180) * p;
+  const zArc = Math.sin(Math.min(Math.PI, p * Math.PI)) * 2.2;
+  const pitchDeg = sState.pitch * Math.sin(p * Math.PI) * 2.4;
+
+  sLeafEl.style.transform = `translate3d(0, 0, ${(depth + zArc).toFixed(2)}px) rotateY(${angleDeg.toFixed(3)}deg)${Math.abs(pitchDeg) > 0.02 ? ` rotateX(${pitchDeg.toFixed(2)}deg)` : ""}`;
+  // Smooth micro-fade right as the swung page clears the left bezel
+  const edgeOpacity = p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.14) : 1;
+  sLeafEl.style.opacity = edgeOpacity.toFixed(3);
+
+  // Dynamic sunlight reflection across front face, reverse face, and revealed underlying page
+  applyFaceLighting(sFrontEl, sFrontLight, angleRad, false);
+  if (angleDeg < -70) {
+    applyFaceLighting(sBackEl, sBackLight, angleRad, true);
+  }
+  if (sState.turning) {
+    applyFaceLighting(sUnderEl, sUnderLight, 0, false);
+    const lift = Math.sin(p * Math.PI);
+    const castAlpha = Math.max(0, (1 - p) * 0.9);
+    const castEdge = Math.max(0, (1 - p * 1.12) * 86);
+    const castSoft = 14 + lift * 26;
+    if (castAlpha > 0.005) {
+      sUnderCast.style.opacity = "1";
+      sUnderCast.style.setProperty("--cast-strength", castAlpha.toFixed(3));
+      sUnderCast.style.setProperty("--cast-edge", `${castEdge.toFixed(1)}%`);
+      sUnderCast.style.setProperty("--cast-soft", `${castSoft.toFixed(1)}%`);
+    } else {
+      sUnderCast.style.opacity = "0";
+    }
+  } else {
+    sUnderCast.style.opacity = "0";
+  }
+}
+
+// ---------- UNIFIED SPRING PHYSICS & ZERO-IDLE POWER-SAVING LOOP ----------
+let rafId = 0;
+let lastFrameT = 0;
+
+function ensureAnimLoop() {
+  if (!rafId) {
+    lastFrameT = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+function tick(now) {
+  const dt = Math.min(0.036, Math.max(0.001, (now - lastFrameT) / 1000));
+  lastFrameT = now;
+
+  let keepRunning = false;
+
+  // Smoothly damp subtle sunlight & viewing angle response
+  const lightEase = 1 - Math.exp(-9 * dt);
+  if (Math.abs(sun.targetLx - sun.lx) > 0.0005 || Math.abs(sun.targetLy - sun.ly) > 0.0005) {
+    sun.lx += (sun.targetLx - sun.lx) * lightEase;
+    sun.ly += (sun.targetLy - sun.ly) * lightEase;
+    keepRunning = true;
+  }
+  if (Math.abs(sun.targetTiltX - sun.tiltX) > 0.01 || Math.abs(sun.targetTiltY - sun.tiltY) > 0.01) {
+    sun.tiltX += (sun.targetTiltX - sun.tiltX) * lightEase;
+    sun.tiltY += (sun.targetTiltY - sun.tiltY) * lightEase;
+    keepRunning = true;
+  }
+
+  const mode = getMode();
+
+  if (mode === "spread") {
+    if (Math.abs(desktopHoverPeek.target - desktopHoverPeek.amount) > 0.0005) {
+      desktopHoverPeek.amount += (desktopHoverPeek.target - desktopHoverPeek.amount) * (1 - Math.exp(-14 * dt));
+      keepRunning = true;
+    } else {
+      desktopHoverPeek.amount = desktopHoverPeek.target;
+    }
+
+    // Critically-damped smooth paper spring solver
+    const stiffness = 66;
+    const damping = 14.6;
+
+    for (let i = 0; i < TOTAL_LEAVES; i++) {
+      if (dDrag.active && dDrag.leafIdx === i) {
+        keepRunning = true;
+        continue;
+      }
+      const st = leafState[i];
+      if (st.delay > 0) {
+        st.delay = Math.max(0, st.delay - dt);
+        keepRunning = true;
+        continue;
+      }
+      const disp = st.p - st.target;
+      if (Math.abs(disp) > 0.0006 || Math.abs(st.v) > 0.0015) {
+        const acc = -stiffness * disp - damping * st.v;
+        st.v += acc * dt;
+        st.p += st.v * dt;
+        if (st.p < 0) { st.p = 0; st.v = 0; }
+        if (st.p > 1) { st.p = 1; st.v = 0; }
+        st.pitch *= Math.exp(-8 * dt);
+        keepRunning = true;
+      } else {
+        st.p = st.target;
+        st.v = 0;
+        st.pitch = 0;
+      }
+    }
+
+    renderDesktopFrame();
+  } else {
+    if (sState.turning && !sDrag.active) {
+      const stiffness = 74;
+      const damping = 15.6;
+      const disp = sState.p - sState.target;
+
+      if (Math.abs(disp) > 0.0008 || Math.abs(sState.v) > 0.002) {
+        const acc = -stiffness * disp - damping * sState.v;
+        sState.v += acc * dt;
+        sState.p += sState.v * dt;
+        if (sState.p < 0) { sState.p = 0; sState.v = 0; }
+        if (sState.p > 1) { sState.p = 1; sState.v = 0; }
+        sState.pitch *= Math.exp(-8 * dt);
+        keepRunning = true;
+      } else {
+        sState.p = sState.target;
+        sState.v = 0;
+        const completed = (sState.dir > 0 && sState.target === 1) || (sState.dir < 0 && sState.target === 0);
+        const landedPage = completed ? sState.toIdx : sState.fromIdx;
+        syncSingleIdle(landedPage);
+      }
+    } else if (sDrag.active) {
+      keepRunning = true;
+    }
+
+    renderSingleFrame();
+  }
+
+  if (keepRunning) {
+    rafId = requestAnimationFrame(tick);
+  } else {
+    rafId = 0; // Zero idle CPU/GPU draw when book is at rest!
+  }
+}
+
+// ---------- INTERACTIVE 1:1 POINTER DRAG: DESKTOP 3D BOOK ----------
+function isInteractiveTarget(el) {
+  return Boolean(el && el.closest("button, a, iframe, .vid-frame"));
+}
+
+const bookViewport = document.getElementById("bookViewport");
+
+bookViewport.addEventListener("pointerdown", (e) => {
+  if (getMode() !== "spread") return;
+  if (e.button !== 0 && e.pointerType === "mouse") return;
+  if (isInteractiveTarget(e.target)) return;
+
+  markInteracted();
+  desktopHoverPeek.target = 0;
+
+  const bookRect = bookEl.getBoundingClientRect();
+  // bookRect.left is ALWAYS the exact screen X of the book's spine hinge (local x = 0)
+  const spineX = bookRect.left;
+  const clickedLeft = e.clientX < spineX;
+
+  dDrag.active = true;
+  dDrag.pointerId = e.pointerId;
+  dDrag.startX = e.clientX;
+  dDrag.startY = e.clientY;
+  dDrag.lastX = e.clientX;
+  dDrag.lastT = performance.now();
+  dDrag.vel = 0;
+  dDrag.moved = false;
+  dDrag.leafIdx = -1;
+  dDrag.dir = 0;
+  dDrag.clickedLeft = clickedLeft;
+  dDrag.grabYNorm = Math.max(-1, Math.min(1, ((e.clientY - bookRect.top) / (bookRect.height || 1)) * 2 - 1));
+
+  if (!clickedLeft && currentLeafStep < TOTAL_LEAVES) {
+    dDrag.leafIdx = currentLeafStep;
+    dDrag.dir = 1;
+    dDrag.startP = leafState[dDrag.leafIdx].p;
+  } else if (clickedLeft && currentLeafStep > 0) {
+    dDrag.leafIdx = currentLeafStep - 1;
+    dDrag.dir = -1;
+    dDrag.startP = leafState[dDrag.leafIdx].p;
+  }
+
+  bookEl.classList.add("is-dragging");
+  try { bookViewport.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+bookViewport.addEventListener("pointermove", (e) => {
+  if (getMode() !== "spread") return;
+
+  if (!dDrag.active) {
+    const vpRect = bookViewport.getBoundingClientRect();
+    const nx = ((e.clientX - vpRect.left) / (vpRect.width || 1)) * 2 - 1;
+    const ny = ((e.clientY - vpRect.top) / (vpRect.height || 1)) * 2 - 1;
+    sun.targetLx = 0.44 + nx * 0.3;
+    sun.targetLy = -0.34 + ny * 0.22;
+    sun.targetTiltX = 5.0 - ny * 1.5;
+    sun.targetTiltY = nx * 1.8;
+
+    // Gentle tactile corner-lift peek when hovering near outer right or outer left edge
+    const bookRect = bookEl.getBoundingClientRect();
+    const pageW = bookRect.width || 460;
+    const leftOuterEdge = bookRect.left - pageW;
+
+    const nearRightEdge = (currentLeafStep < TOTAL_LEAVES) &&
+      e.clientX > bookRect.right - 96 && e.clientX < bookRect.right + 18 &&
+      e.clientY > bookRect.top && e.clientY < bookRect.bottom;
+
+    const nearLeftEdge = (currentLeafStep > 0) &&
+      e.clientX > leftOuterEdge - 18 && e.clientX < leftOuterEdge + 96 &&
+      e.clientY > bookRect.top && e.clientY < bookRect.bottom;
+
+    if (desktopHoverPeek.idx >= 0 && leaves[desktopHoverPeek.idx]) {
+      leaves[desktopHoverPeek.idx].frontHint.style.opacity = "0";
+      leaves[desktopHoverPeek.idx].backHint.style.opacity = "0";
+    }
+
+    if (nearRightEdge) {
+      desktopHoverPeek.idx = currentLeafStep;
+      desktopHoverPeek.target = 0.032;
+      leaves[currentLeafStep].frontHint.style.opacity = "0.9";
+    } else if (nearLeftEdge) {
+      desktopHoverPeek.idx = currentLeafStep - 1;
+      desktopHoverPeek.target = -0.032;
+      leaves[currentLeafStep - 1].backHint.style.opacity = "0.9";
+    } else {
+      desktopHoverPeek.target = 0;
+    }
+
+    ensureAnimLoop();
+    return;
+  }
+
+  if (e.pointerId !== dDrag.pointerId) return;
+
+  const dx = e.clientX - dDrag.startX;
+  const dy = e.clientY - dDrag.startY;
+  if (!dDrag.moved && Math.hypot(dx, dy) > 6) {
+    dDrag.moved = true;
+    resetAllVideos();
+    // Lock leaf cleanly based on actual drag direction
+    if (dx < 0 && currentLeafStep < TOTAL_LEAVES) {
+      dDrag.leafIdx = currentLeafStep;
+      dDrag.dir = 1;
+      dDrag.startP = leafState[dDrag.leafIdx].p;
+    } else if (dx > 0 && currentLeafStep > 0) {
+      dDrag.leafIdx = currentLeafStep - 1;
+      dDrag.dir = -1;
+      dDrag.startP = leafState[dDrag.leafIdx].p;
+    }
+  }
+
+  if (!dDrag.moved || dDrag.leafIdx < 0) return;
+
+  const pageW = getBookPageWidth();
+  const dragSpan = Math.max(220, pageW * 1.35);
+  const nextP = Math.max(0, Math.min(1, dDrag.startP - dx / dragSpan));
+
+  const now = performance.now();
+  const dt = Math.max(0.004, (now - dDrag.lastT) / 1000);
+  const instVel = -((e.clientX - dDrag.lastX) / dragSpan) / dt;
+  dDrag.vel = dDrag.vel * 0.55 + instVel * 0.45;
+  dDrag.lastX = e.clientX;
+  dDrag.lastT = now;
+
+  const st = leafState[dDrag.leafIdx];
+  st.p = nextP;
+  st.v = 0;
+  st.delay = 0;
+  st.pitch = dDrag.grabYNorm;
+
+  sun.targetLx = 0.44 + (0.5 - nextP) * 0.34;
+  ensureAnimLoop();
+});
+
+function finishDesktopDrag(e) {
+  if (!dDrag.active) return;
+  if (e && e.pointerId !== undefined && dDrag.pointerId !== e.pointerId) return;
+
+  const wasMoved = dDrag.moved;
+  const leafIdx = dDrag.leafIdx;
+  const clickedLeft = dDrag.clickedLeft;
+  const vel = dDrag.vel;
+
+  dDrag.active = false;
+  bookEl.classList.remove("is-dragging");
+  try { bookViewport.releasePointerCapture(dDrag.pointerId); } catch (_) {}
+
+  if (!wasMoved) {
+    if (clickedLeft) goPrev();
+    else goNext();
+    return;
+  }
+
+  if (leafIdx < 0) return;
+
+  const st = leafState[leafIdx];
+  const FLICK_VEL = 1.15;
+  let shouldFlipToLeft;
+  if (vel > FLICK_VEL) shouldFlipToLeft = true;
+  else if (vel < -FLICK_VEL) shouldFlipToLeft = false;
+  else shouldFlipToLeft = st.p >= 0.5;
+
+  st.v = Math.max(-4.2, Math.min(4.2, vel * 0.72));
+
+  if (shouldFlipToLeft) {
+    setDesktopTargets(leafIdx + 1, false);
+  } else {
+    setDesktopTargets(leafIdx, false);
+  }
+}
+
+bookViewport.addEventListener("pointerup", finishDesktopDrag);
+bookViewport.addEventListener("pointercancel", finishDesktopDrag);
+bookViewport.addEventListener("pointerleave", () => {
+  if (!dDrag.active) {
+    sun.targetLx = 0.44;
+    sun.targetLy = -0.34;
+    sun.targetTiltX = 5.0;
+    sun.targetTiltY = 0;
+    if (desktopHoverPeek.idx >= 0 && leaves[desktopHoverPeek.idx]) {
+      leaves[desktopHoverPeek.idx].frontHint.style.opacity = "0";
+      leaves[desktopHoverPeek.idx].backHint.style.opacity = "0";
+    }
+    desktopHoverPeek.target = 0;
+    ensureAnimLoop();
+  }
+});
+
+// ---------- INTERACTIVE 1:1 POINTER DRAG: PHONE / SINGLE-PAGE 3D BOOK ----------
+const singleViewport = document.getElementById("singleViewport");
+
+singleViewport.addEventListener("pointerdown", (e) => {
+  if (getMode() !== "single") return;
+  if (e.button !== 0 && e.pointerType === "mouse") return;
+  if (isInteractiveTarget(e.target)) return;
+
+  markInteracted();
+
+  const rect = singleBookEl.getBoundingClientRect();
+  sDrag.active = true;
+  sDrag.pointerId = e.pointerId;
+  sDrag.startX = e.clientX;
+  sDrag.startY = e.clientY;
+  sDrag.lastX = e.clientX;
+  sDrag.lastT = performance.now();
+  sDrag.vel = 0;
+  sDrag.moved = false;
+  sDrag.dir = 0;
+  sDrag.grabYNorm = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / (rect.height || 1)) * 2 - 1));
+
+  singleBookEl.classList.add("is-dragging");
+  try { singleViewport.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+singleViewport.addEventListener("pointermove", (e) => {
+  if (getMode() !== "single") return;
+
+  if (!sDrag.active) {
+    if (e.pointerType === "mouse") {
+      const rect = singleViewport.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / (rect.width || 1)) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / (rect.height || 1)) * 2 - 1;
+      sun.targetLx = 0.44 + nx * 0.28;
+      sun.targetLy = -0.34 + ny * 0.2;
+      sun.targetTiltX = 5.0 - ny * 1.4;
+      sun.targetTiltY = nx * 1.6;
+      ensureAnimLoop();
+    }
+    return;
+  }
+
+  if (e.pointerId !== sDrag.pointerId) return;
+
+  const dx = e.clientX - sDrag.startX;
+  const dy = e.clientY - sDrag.startY;
+  const width = singleBookEl.getBoundingClientRect().width || 340;
+  const dragSpan = Math.max(175, width * 0.88);
+
+  if (!sDrag.moved) {
+    if (Math.hypot(dx, dy) < 7) return;
+    sDrag.moved = true;
+
+    if (dx < 0 && currentPage < TOTAL_PAGES - 1) {
+      if (beginSingleTurn(1)) {
+        sDrag.dir = 1;
+        sState.pitch = sDrag.grabYNorm;
+      }
+    } else if (dx > 0 && currentPage > 0) {
+      if (beginSingleTurn(-1)) {
+        sDrag.dir = -1;
+        sState.pitch = sDrag.grabYNorm;
+      }
+    }
+  }
+
+  if (!sDrag.moved || !sState.turning) return;
+
+  const now = performance.now();
+  const dt = Math.max(0.004, (now - sDrag.lastT) / 1000);
+  const instVel = -((e.clientX - sDrag.lastX) / dragSpan) / dt;
+  sDrag.vel = sDrag.vel * 0.55 + instVel * 0.45;
+  sDrag.lastX = e.clientX;
+  sDrag.lastT = now;
+
+  if (sDrag.dir > 0) {
+    sState.p = Math.max(0, Math.min(1, -dx / dragSpan));
+  } else {
+    sState.p = Math.max(0, Math.min(1, 1 - dx / dragSpan));
+  }
+  sState.v = 0;
+
+  // Live sunlight shift coupled to touch drag
+  sun.targetLx = 0.44 + (0.5 - sState.p) * 0.28;
+  ensureAnimLoop();
+});
+
+function finishSingleDrag(e) {
+  if (!sDrag.active) return;
+  if (e && e.pointerId !== undefined && sDrag.pointerId !== e.pointerId) return;
+
+  const wasMoved = sDrag.moved;
+  const vel = sDrag.vel;
+
+  sDrag.active = false;
+  singleBookEl.classList.remove("is-dragging");
+  try { singleViewport.releasePointerCapture(sDrag.pointerId); } catch (_) {}
+
+  if (!wasMoved) {
+    const rect = singleBookEl.getBoundingClientRect();
+    const clickX = e ? e.clientX : sDrag.startX;
+    if (clickX < rect.left + rect.width * 0.32) goPrev();
+    else goNext();
+    return;
+  }
+
+  if (!sState.turning) return;
+
+  const FLICK_VEL = 1.05;
+  if (sState.dir > 0) {
+    const complete = vel > FLICK_VEL || (vel > -FLICK_VEL && sState.p >= 0.5);
+    sState.target = complete ? 1 : 0;
+  } else {
+    const complete = vel < -FLICK_VEL || (vel < FLICK_VEL && sState.p <= 0.5);
+    sState.target = complete ? 0 : 1;
+  }
+
+  sState.v = Math.max(-4.4, Math.min(4.4, vel * 0.72));
+  ensureAnimLoop();
+}
+
+singleViewport.addEventListener("pointerup", finishSingleDrag);
+singleViewport.addEventListener("pointercancel", finishSingleDrag);
+
+// ---------- NAVIGATION API ----------
+function applyMode() {
+  resetAllVideos();
+  const mode = detectMode();
+  document.body.classList.toggle("mode-single", mode === "single");
+  document.body.classList.toggle("mode-spread", mode === "spread");
+  document.getElementById("btnMode").textContent = mode === "single" ? "Mode 2P" : "Mode 1P";
+
+  if (mode === "single") {
+    syncSingleIdle(currentPage);
+  } else {
+    setDesktopTargets(pageToStep(currentPage), true);
+    renderDesktopFrame();
+  }
+  updateStatus();
+}
+
+function updateStatus() {
+  const mode = getMode();
+  if (mode === "single") {
+    statusTxt.textContent = `${PAGES[currentPage].label} · ${currentPage + 1}/${TOTAL_PAGES}`;
+    document.getElementById("btnFirst").disabled = currentPage === 0;
+    document.getElementById("btnPrev").disabled = currentPage === 0;
+    document.getElementById("btnNext").disabled = currentPage === TOTAL_PAGES - 1;
+    document.getElementById("btnLast").disabled = currentPage === TOTAL_PAGES - 1;
+  } else {
+    if (currentLeafStep === 0) statusTxt.textContent = "Couverture · FAB 3D";
+    else if (currentLeafStep === 1) statusTxt.textContent = "Sommaire · Avant-propos";
+    else if (currentLeafStep === 30) statusTxt.textContent = "Équipe · Annexe Vidéos";
+    else if (currentLeafStep === 31) statusTxt.textContent = "Vidéos · 01 & 02";
+    else if (currentLeafStep === TOTAL_LEAVES) statusTxt.textContent = "4e de couv.";
+    else {
+      const l = PAGES[currentLeafStep * 2 - 1];
+      statusTxt.textContent = `${l.label.replace(" · V", "")} (${currentLeafStep}/${TOTAL_LEAVES - 1})`;
+    }
+    document.getElementById("btnFirst").disabled = currentLeafStep === 0;
+    document.getElementById("btnPrev").disabled = currentLeafStep === 0;
+    document.getElementById("btnNext").disabled = currentLeafStep === TOTAL_LEAVES;
+    document.getElementById("btnLast").disabled = currentLeafStep === TOTAL_LEAVES;
+  }
+
+  document.getElementById("btnVideos").classList.toggle("active", currentPage === 61 || currentPage === 62);
+  drawerButtons.forEach(b => {
+    const s = Number(b.dataset.start);
+    const e = Number(b.dataset.end);
+    b.classList.toggle("active", currentPage >= s && currentPage <= e);
+  });
+}
+
+function goNext() {
+  markInteracted();
+  if (getMode() === "single") {
+    if (sState.turning) {
+      const dest = (sState.dir > 0 && sState.target === 1) || (sState.dir < 0 && sState.target === 0)
+        ? sState.toIdx : sState.fromIdx;
+      syncSingleIdle(dest);
+    }
+    if (currentPage < TOTAL_PAGES - 1 && beginSingleTurn(1)) {
+      sState.v = 0.85;
+      ensureAnimLoop();
+    }
+  } else if (currentLeafStep < TOTAL_LEAVES) {
+    setDesktopTargets(currentLeafStep + 1, false);
+  }
+}
+
+function goPrev() {
+  markInteracted();
+  if (getMode() === "single") {
+    if (sState.turning) {
+      const dest = (sState.dir > 0 && sState.target === 1) || (sState.dir < 0 && sState.target === 0)
+        ? sState.toIdx : sState.fromIdx;
+      syncSingleIdle(dest);
+    }
+    if (currentPage > 0 && beginSingleTurn(-1)) {
+      sState.v = -0.85;
+      ensureAnimLoop();
+    }
+  } else if (currentLeafStep > 0) {
+    setDesktopTargets(currentLeafStep - 1, false);
+  }
+}
+
+function jumpToPage(pgIdx) {
+  markInteracted();
+  pgIdx = Math.max(0, Math.min(TOTAL_PAGES - 1, pgIdx));
+  if (getMode() === "single") {
+    if (pgIdx === currentPage) return;
+    const dir = pgIdx > currentPage ? 1 : -1;
+    if (beginSingleTurn(dir, pgIdx)) {
+      sState.v = dir * 0.9;
+      ensureAnimLoop();
+    }
+  } else {
+    setDesktopTargets(pageToStep(pgIdx), false);
+  }
+}
+
+// ---------- CONTROLS ----------
+document.getElementById("btnFirst").onclick = () => jumpToPage(0);
+document.getElementById("btnPrev").onclick = goPrev;
+document.getElementById("btnNext").onclick = goNext;
+document.getElementById("btnLast").onclick = () => jumpToPage(TOTAL_PAGES - 1);
+document.getElementById("btnIndex").onclick = () => drawer.classList.toggle("open");
+document.getElementById("btnVideos").onclick = () => { jumpToPage(61); drawer.classList.remove("open"); };
+document.getElementById("btnCloseDrawer").onclick = () => drawer.classList.remove("open");
+
+const btnSun = document.getElementById("btnSun");
+btnSun.onclick = () => {
+  sunModeIdx = (sunModeIdx + 1) % SUN_MODES.length;
+  const m = SUN_MODES[sunModeIdx];
+  btnSun.textContent = m.label;
+  btnSun.title = m.title;
+  btnSun.classList.toggle("active", m.active);
+  document.documentElement.style.setProperty("--sun-power", m.power);
+  document.documentElement.style.setProperty("--sun-warmth", m.warmth);
+  ensureAnimLoop();
+};
+
+document.getElementById("btnMode").onclick = () => {
+  userForcedMode = getMode() === "single" ? "spread" : "single";
+  applyMode();
+};
+
+document.getElementById("btnFs").onclick = () => {
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+};
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") goNext();
+  else if (e.key === "ArrowLeft") goPrev();
+  else if (e.key === "Home") jumpToPage(0);
+  else if (e.key === "End") jumpToPage(TOTAL_PAGES - 1);
+  else if (e.key === "Escape") drawer.classList.remove("open");
+});
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (!userForcedMode) applyMode();
+    else {
+      if (getMode() === "spread") renderDesktopFrame();
+      else renderSingleFrame();
+    }
+  }, 120);
+});
+
+setTimeout(() => dragHint.classList.add("hide"), 5500);
+
+// ---------- IMAGE PRELOADER (COVER FIRST, THEN 6 IN PARALLEL) ----------
+(function loadAllImages() {
+  const badge = document.getElementById("loadBadge");
+  const label = document.getElementById("loadTxt");
+  const TIMEOUT_MS = 15000, PARALLEL = 6;
+
+  const items = [], seen = new Set();
+  const add = (src, fb) => { if (src && !seen.has(src)) { seen.add(src); items.push({ src, fb: fb || "" }); } };
+  add(COVER_IMG, COVER_FALLBACK);
+  const tpl = document.createElement("template");
+  PAGES.forEach(pg => {
+    tpl.innerHTML = pg.html();
+    tpl.content.querySelectorAll("img").forEach(im => add(im.getAttribute("src"), im.dataset.fb));
+  });
+
+  let done = 0, ok = 0;
+  const failed = [];
+  const show = () => { label.textContent = `Images ${done}/${items.length}`; };
+
+  const attempt = (url, priority) => new Promise(resolve => {
+    const im = new Image();
+    im.decoding = "async";
+    im.referrerPolicy = "no-referrer";
+    im.fetchPriority = priority;
+    let settled = false;
+    const finish = v => { if (!settled) { settled = true; clearTimeout(timer); resolve(v); } };
+    const timer = setTimeout(() => finish(false), TIMEOUT_MS);
+    im.onload = () => finish(true);
+    im.onerror = () => finish(false);
+    im.src = url;
+  });
+
+  const loadItem = async (it, priority) =>
+    (await attempt(it.src, priority)) || (it.fb ? await attempt(it.fb, priority) : false);
+
+  const record = (it, good) => {
+    done++;
+    if (good) ok++; else failed.push(it.src);
+    show();
+  };
+
+  const finishBadge = () => {
+    const bad = items.length - ok;
+    badge.classList.add("is-done");
+    if (bad === 0) {
+      label.textContent = `Toutes les images sont chargées · ${ok}/${items.length}`;
+      setTimeout(() => badge.classList.add("hide"), 3000);
+    } else {
+      label.textContent = `${ok}/${items.length} images chargées · ${bad} non chargée${bad > 1 ? "s" : ""}`;
+      badge.title = failed.join("\n");
+    }
+  };
+
+  show();
+  (async () => {
+    if (items.length) record(items[0], await loadItem(items[0], "high"));
+    let next = 1;
+    const worker = async () => {
+      while (next < items.length) {
+        const it = items[next++];
+        record(it, await loadItem(it, "auto"));
+      }
+    };
+    await Promise.all(Array.from({ length: PARALLEL }, worker));
+    finishBadge();
+  })();
+})();
+
+applyMode();
+</script>
 </body>
 </html>
+
