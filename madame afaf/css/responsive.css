@@ -1,0 +1,58 @@
+@media (max-width: 580px) {
+  .tb-brand span { display: none; }
+  .tb-btn { padding: 6px 7px; font-size: 0.6rem; }
+}
+
+@media (max-width: 480px) {
+  .ctrl-status { min-width: 128px; font-size: 0.6rem; }
+  .ctrl-btn { width: 32px; }
+}
+
+@media (max-width: 1120px) {
+  .ed-num { font-size: 2rem; }
+  .ed-title { font-size: 0.94rem; }
+  .ed-lead { font-size: 0.78rem; }
+  .ed-note { font-size: 0.74rem; }
+  .ed-points li { font-size: 0.56rem; }
+  .iso-cell span { font-size: 0.49rem; }
+  .ed-spec { font-size: 0.54rem; }
+  .pg-head, .pg-foot, .cap, .bleed-cap, .ed-kicker { font-size: 0.48rem; }
+}
+
+/* Fluid proportional sizing in Single-Page Mode */
+body.mode-single .cf-issue { font-size: calc(var(--single-w) * 0.115); }
+body.mode-single .cf-sub { font-size: calc(var(--single-w) * 0.023); }
+body.mode-single .cf-details { font-size: calc(var(--single-w) * 0.019); }
+body.mode-single .cf-masthead { font-size: calc(var(--single-w) * 0.14); }
+body.mode-single .cf-made { font-size: calc(var(--single-w) * 0.02); }
+body.mode-single .cf-index { font-size: calc(var(--single-w) * 0.022); }
+body.mode-single .cf-hero-title { font-size: calc(var(--single-w) * 0.032); }
+
+body.mode-single .ed-num { font-size: calc(var(--single-w) * 0.095); }
+body.mode-single .ed-title { font-size: calc(var(--single-w) * 0.041); }
+body.mode-single .ed-lead { font-size: calc(var(--single-w) * 0.034); }
+body.mode-single .ed-note { font-size: calc(var(--single-w) * 0.032); }
+body.mode-single .ed-points li { font-size: calc(var(--single-w) * 0.024); }
+body.mode-single .iso-cell b { font-size: calc(var(--single-w) * 0.018); }
+body.mode-single .iso-cell span { font-size: calc(var(--single-w) * 0.021); }
+body.mode-single .ed-spec { font-size: calc(var(--single-w) * 0.024); }
+body.mode-single .ed-spec b { font-size: calc(var(--single-w) * 0.018); }
+body.mode-single .pg-head,
+body.mode-single .pg-foot,
+body.mode-single .cap,
+body.mode-single .bleed-cap,
+body.mode-single .ed-kicker { font-size: calc(var(--single-w) * 0.019); }
+
+body.mode-single .toc-row .tr-n { font-size: calc(var(--single-w) * 0.038); }
+body.mode-single .toc-row .tr-t { font-size: calc(var(--single-w) * 0.028); }
+body.mode-single .toc-row .tr-s { font-size: calc(var(--single-w) * 0.021); }
+body.mode-single .toc-row .tr-p { font-size: calc(var(--single-w) * 0.019); }
+
+body.mode-single .credit-card .cc-name { font-size: calc(var(--single-w) * 0.042); }
+body.mode-single .vid-title { font-size: calc(var(--single-w) * 0.034); }
+body.mode-single .vid-sub,
+body.mode-single .vid-link { font-size: calc(var(--single-w) * 0.018); }
+
+@media (prefers-reduced-motion: reduce) {
+  .load-mark i { animation: none; }
+}
