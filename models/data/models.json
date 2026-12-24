@@ -1,0 +1,10 @@
+{
+  "site": {
+    "brand": "Tunisian Asset",
+    "tagline": "3D Model Viewer",
+    "logo": "assets/img/logo.png",
+    "favicon": "assets/img/favicon.png",
+    "coords": "N 36.8065° — E 10.1815°"
+  },
+  "models": []
+}
